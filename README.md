@@ -109,6 +109,7 @@
 * 4 of them have a tougher Demi-Boss variant with enhanced abilities.
 * You can encounter them while traveling through the new structures or by starting a new event, the "Eternal Frostsiege".
 * The Eternal Frostsiege can be triggered by traveling through cold or icy biomes with a certain *cursed item*, or by burning *Cryo Essence* in a fire in these biomes.
+* Win the siege and everyone who fought in its range gets a Frostsiege Bag. The tier depends on the difficulty, and Bad Omen raises it by one. Right-click opens a bag, sneak-right-click opens as many as fit in your inventory.
 
 <div align="center" style="text-align:center">
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/frozen_depths/frozen_depths_monster.png" alt="The frozen army">
