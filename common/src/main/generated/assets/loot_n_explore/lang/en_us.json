@@ -336,6 +336,10 @@
   "item.loot_n_explore.frost_monarch_egg": "Frost Monarch Spawn Egg",
   "item.loot_n_explore.frostball": "Frostball",
   "item.loot_n_explore.frostmonarch_upgrade_smithing_template": "Smithing Template",
+  "item.loot_n_explore.frostsiege_bag_t1": "Frostsiege Bag I",
+  "item.loot_n_explore.frostsiege_bag_t2": "Frostsiege Bag II",
+  "item.loot_n_explore.frostsiege_bag_t3": "Frostsiege Bag III",
+  "item.loot_n_explore.frostsiege_bag_t4": "Frostsiege Bag IV",
   "item.loot_n_explore.frozen_bow": "Frozen Bow",
   "item.loot_n_explore.frozen_depths_disc": "Music Disc",
   "item.loot_n_explore.frozen_key": "Frozen Key",
@@ -517,6 +521,7 @@
   "loot_n_explore.weapon.wither.melee.name": "Withering Aura",
   "loot_n_explore.weapon.wither.ranged": "%s chance to cause a %s block withering explosion at your target, dealing %s magic damage and stacking Wither up to level %s.",
   "loot_n_explore.weapon.wither.ranged.name": "Blight Burst",
+  "message.loot_n_explore.loot_bag.no_space": "You need %s free inventory slots",
   "smithing_template.loot_n_explore.applies_to": "Netherite Weapons.",
   "smithing_template.loot_n_explore.base_slot_description": "Put a Netherite Weapon here.",
   "smithing_template.loot_n_explore.elder_guardian.additions_slot_description": "Add Elder Guardian Eye",
@@ -586,5 +591,7 @@
   "subtitles.loot_n_explore.frostmonarch.spawned_storm": "Blizzard howls",
   "subtitles.loot_n_explore.villager.innkeeper": "Innkeeper works",
   "tooltip.loot_n_explore.change_variant": "Press Shift and Right Click to change the variant.",
+  "tooltip.loot_n_explore.loot_bag.slots": "Needs %s free inventory slots",
+  "tooltip.loot_n_explore.loot_bag.sneak": "Sneak to open as many as fit",
   "trinkets.slot.spell.trinket": "Relic"
 }

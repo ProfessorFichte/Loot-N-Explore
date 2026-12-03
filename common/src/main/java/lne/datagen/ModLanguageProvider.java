@@ -1,5 +1,6 @@
 package lne.datagen;
 
+import lne.item.LootBagItem;
 import lne.server.frostsiege.Frostsiege;
 import lne.blocks.generic.VariantControls;
 import lne.blocks.FrozenDepthsBlocks;
@@ -216,6 +217,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("commands.loot_n_explore.frostsiege.start.failed", "A Frostsiege can't start here. The player has to be in the Overworld under open sky, away from other sieges and not on peaceful");
         builder.add("commands.loot_n_explore.frostsiege.stop", "Stopped the Eternal Frostsiege of %s");
         builder.add("commands.loot_n_explore.frostsiege.stop.failed", "That player is not in a Frostsiege");
+        builder.add(LootBagItem.SLOTS_KEY, "Needs %s free inventory slots");
+        builder.add(LootBagItem.SNEAK_KEY, "Sneak to open as many as fit");
+        builder.add(LootBagItem.NO_SPACE_KEY, "You need %s free inventory slots");
         builder.add("block.loot_n_explore.frozen_soul_block.hint", "Please free our soul, bring us the cursed Crown");
         builder.add("block.loot_n_explore.frozen_soul_block.lore", "It seems powerful magic compressed this block. The souls constantly call for something.");
         builder.add("block.loot_n_explore.monarchs_crown.lore", "This crown once belonged to a king who lost everything to his obsession with power and the freezing cold.");

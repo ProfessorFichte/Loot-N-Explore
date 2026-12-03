@@ -202,6 +202,21 @@ public class LootInjectionDefaults {
                             .add(R3)
                     );
                 });
+        // Frostsiege bags: at most one extra stack, so the bag's free slot check stays valid
+        items.put("loot_n_explore:gameplay/loot_bags/frostsiege_t3", new LootConfig.Pool()
+                .rolls(0.5)
+                .add(W2).enchant()
+                .add(A2).enchant()
+                .add(W3).enchant()
+                .add(R2)
+                .scroll(3));
+        items.put("loot_n_explore:gameplay/loot_bags/frostsiege_t4", new LootConfig.Pool()
+                .rolls(1)
+                .add(W3).enchant()
+                .add(A3).enchant()
+                .add(X3)
+                .add(R2)
+                .scroll(3));
         // Entities
         List.of("loot_n_explore:entities/frozen_depths/general_frozen_magician",
                         "loot_n_explore:entities/frozen_depths/general_frozen_ranger",

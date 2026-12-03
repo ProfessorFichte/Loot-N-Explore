@@ -7,7 +7,7 @@ import lne.entity.ModEntities;
 import lne.entity.frozen_depths.conjured.EternalWinterPortalEntity;
 import lne.entity.frozen_depths.conjured.PortalPlacement;
 import lne.internal.fx.LNEFx;
-import lne.util.LneLootTables;
+import lne.item.CommonItems;
 import lne.util.LneTags;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -20,11 +20,8 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.loot.LootTable;
-import net.minecraft.loot.context.LootContextParameterSet;
-import net.minecraft.loot.context.LootContextParameters;
-import net.minecraft.loot.context.LootContextTypes;
 import net.minecraft.predicate.entity.EntityPredicates;
 import net.minecraft.registry.Registries;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -72,6 +69,8 @@ final class Siege {
     private final int totalWaves;
     private final int portalsPerWave;
     private final boolean ominous;
+    private final int bagTier;
+    private final Set<UUID> participants = new HashSet<>();
     private final Set<UUID> portals = new HashSet<>();
     private final Set<UUID> seenMobs = new HashSet<>();
     private List<Vec3d> spots = List.of();
@@ -104,6 +103,13 @@ final class Siege {
             case NORMAL -> config.portals_normal;
             default -> config.portals_easy;
         });
+        int baseTier = switch (difficulty) {
+            case HARD -> 3;
+            case NORMAL -> 2;
+            default -> 1;
+        };
+        this.bagTier = Math.min(CommonItems.FROSTSIEGE_BAGS.size(), baseTier + (ominous ? 1 : 0));
+        this.participants.add(playerId);
     }
 
     Vec3d center() {
@@ -332,24 +338,27 @@ final class Siege {
     }
 
     private void rewardPlayers(ServerWorld world) {
-        LootTable table = world.getServer().getReloadableRegistries().getLootTable(ominous ? LneLootTables.FROSTSIEGE_REWARD_OMINOUS : LneLootTables.FROSTSIEGE_REWARD);
         int experience = Math.max(0, config.reward_experience_per_wave) * totalWaves;
         for (ServerPlayerEntity player : List.copyOf(bar.getPlayers())) {
             if (!player.isAlive() || player.isSpectator()) {
                 continue;
             }
-            LootContextParameterSet parameters = new LootContextParameterSet.Builder(world)
-                    .add(LootContextParameters.ORIGIN, player.getPos())
-                    .add(LootContextParameters.THIS_ENTITY, player)
-                    .luck(player.getLuck())
-                    .build(LootContextTypes.CHEST);
-            for (ItemStack stack : table.generateLoot(parameters)) {
-                player.getInventory().offerOrDrop(stack);
-            }
             if (experience > 0) {
                 ExperienceOrbEntity.spawn(world, player.getPos(), experience);
             }
             player.playSoundToPlayer(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 0.8F, 1.0F);
+        }
+        Item bag = CommonItems.FROSTSIEGE_BAGS.get(bagTier - 1).item();
+        for (UUID id : participants) {
+            ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(id);
+            if (player == null) {
+                continue;
+            }
+            if (player.isAlive()) {
+                player.getInventory().offerOrDrop(new ItemStack(bag));
+            } else {
+                Frostsiege.queueReward(id, new ItemStack(bag));
+            }
         }
     }
 
@@ -362,6 +371,11 @@ final class Siege {
             }
         }
         nearby.forEach(bar::addPlayer);
+        for (ServerPlayerEntity player : nearby) {
+            if (!player.isSpectator()) {
+                participants.add(player.getUuid());
+            }
+        }
     }
 
     boolean includes(ServerPlayerEntity player) {

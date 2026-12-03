@@ -100,16 +100,93 @@ public class ModFrozenDepthsLootTableProvider extends SimpleFabricLootTableProvi
         exporter.accept(key(POTS + "monarchs_temple"), single(pot(3)));
         exporter.accept(key(POTS + "monarchs_castle"), single(pot(3)));
 
-        frostsiegeReward(exporter, LneLootTables.FROSTSIEGE_REWARD, VAULTS + "t2/");
-        frostsiegeReward(exporter, LneLootTables.FROSTSIEGE_REWARD_OMINOUS, VAULTS + "t3/ominous_");
+        frostsiegeBags(exporter);
     }
 
-    private static void frostsiegeReward(BiConsumer<RegistryKey<LootTable>, LootTable.Builder> exporter, RegistryKey<LootTable> key, String tierPath) {
-        exporter.accept(key, LootTable.builder()
-                .pool(one().with(LootTableEntry.builder(key(tierPath + "rare"))))
-                .pool(LootPool.builder()
-                        .rolls(UniformLootNumberProvider.create(1, 2))
-                        .with(LootTableEntry.builder(key(tierPath + "common")))));
+    // Every pool rolls once and every entry gives one stack, so the stack count stays at the
+    // bag's requiredSlots (T3/T4 keep two slots free for relic and Spell Engine injections).
+    private void frostsiegeBags(BiConsumer<RegistryKey<LootTable>, LootTable.Builder> exporter) {
+        Item cryo = CommonItems.CRYO_ESSENCE.item();
+        Item frostball = CommonItems.FROSTBALL.item();
+        Item axe = CommonItems.FROST_HAUNTS_AXE.item();
+        Item bow = CommonItems.FROZEN_BOW.item();
+        Item lance = CommonItems.GUARDS_FROST_LANCE.item();
+
+        exporter.accept(LneLootTables.FROSTSIEGE_BAG_T1, LootTable.builder()
+                .pool(one()
+                        .with(item(cryo, 4, 2, 4))
+                        .with(item(Items.EMERALD, 3, 2, 5))
+                        .with(item(Items.IRON_INGOT, 3, 2, 4))
+                        .with(item(frostball, 2, 3, 6))
+                        .with(potion(Items.TIPPED_ARROW, Potions.SLOWNESS, 2, 4, 8)))
+                .pool(gear(one()
+                        .with(buffs(0, 3))
+                        .with(buffs(1, 1))
+                        .with(potion(Items.POTION, ModPotions.FROST_RESISTANCE_POTION.potion(), 2, 1, 1))
+                        .with(item(Items.GOLDEN_APPLE, 1, 1, 1))
+                        .with(item(axe, 1, 1, 1))
+                        .with(item(bow, 1, 1, 1))
+                        .with(item(lance, 1, 1, 1)), IRON_GEAR, 1, 5, 15)));
+
+        exporter.accept(LneLootTables.FROSTSIEGE_BAG_T2, LootTable.builder()
+                .pool(one()
+                        .with(item(cryo, 4, 3, 5))
+                        .with(item(Items.EMERALD, 3, 3, 6))
+                        .with(item(Items.IRON_INGOT, 3, 3, 5))
+                        .with(item(Items.GOLD_INGOT, 2, 2, 4))
+                        .with(item(frostball, 2, 4, 8)))
+                .pool(one()
+                        .with(buffs(1, 3))
+                        .with(buffs(2, 1))
+                        .with(potion(Items.POTION, ModPotions.LONG_FROST_RESISTANCE_POTION.potion(), 2, 1, 1))
+                        .with(potion(Items.POTION, Potions.STRENGTH, 1, 1, 1))
+                        .with(potion(Items.POTION, Potions.LONG_REGENERATION, 1, 1, 1))
+                        .with(item(Items.GOLDEN_APPLE, 2, 1, 2)))
+                .pool(gear(one()
+                        .with(item(axe, 2, 1, 1))
+                        .with(item(bow, 2, 1, 1))
+                        .with(item(lance, 2, 1, 1))
+                        .with(book(Enchantments.PROTECTION, 2, 1, 3))
+                        .with(book(Enchantments.FROST_WALKER, 1, 1, 2))
+                        .with(item(Items.DIAMOND, 2, 1, 2)), IRON_GEAR, 2, 10, 20)));
+
+        var t3Rare = one()
+                .with(item(axe, 2, 1, 1))
+                .with(item(bow, 2, 1, 1))
+                .with(item(lance, 2, 1, 1))
+                .with(buffs(2, 2))
+                .with(buffs(3, 1))
+                .with(item(Items.GOLDEN_APPLE, 2, 2, 3))
+                .with(book(Enchantments.PROTECTION, 2, 2, 3))
+                .with(potion(Items.POTION, ModPotions.LONG_FROST_RESISTANCE_POTION.potion(), 1, 1, 1));
+        gear(t3Rare, IRON_GEAR, 1, 15, 25);
+        gear(t3Rare, DIAMOND_GEAR, 1, 0, 0);
+        exporter.accept(LneLootTables.FROSTSIEGE_BAG_T3, LootTable.builder()
+                .pool(one()
+                        .with(item(cryo, 4, 3, 6))
+                        .with(item(Items.EMERALD, 3, 4, 8))
+                        .with(item(Items.GOLD_INGOT, 2, 3, 5))
+                        .with(item(Items.DIAMOND, 2, 1, 2))
+                        .with(item(frostball, 2, 6, 10)))
+                .pool(t3Rare));
+
+        exporter.accept(LneLootTables.FROSTSIEGE_BAG_T4, LootTable.builder()
+                .pool(one()
+                        .with(item(cryo, 3, 5, 8))
+                        .with(item(Items.DIAMOND, 3, 2, 4))
+                        .with(item(Items.EMERALD, 2, 6, 12))
+                        .with(item(Items.GOLD_INGOT, 2, 4, 8)))
+                .pool(gear(one()
+                        .with(item(axe, 1, 1, 1))
+                        .with(item(bow, 1, 1, 1))
+                        .with(item(lance, 1, 1, 1))
+                        .with(buffs(3, 3))
+                        .with(item(Items.GOLDEN_APPLE, 2, 3, 4))
+                        .with(book(Enchantments.PROTECTION, 2, 3, 4))
+                        .with(potion(Items.POTION, Potions.STRONG_STRENGTH, 1, 1, 1))
+                        .with(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1, 1))
+                        .with(item(Items.HEAVY_CORE, 1, 1, 1))
+                        .with(item(CommonItems.THE_KING_CURSED_BY_WINTER_DISC.item(), 1, 1, 1)), DIAMOND_GEAR, 2, 15, 25)));
     }
 
     private void vault(BiConsumer<RegistryKey<LootTable>, LootTable.Builder> exporter, String structure, int tier, boolean ominous, boolean endgame, Item disc) {

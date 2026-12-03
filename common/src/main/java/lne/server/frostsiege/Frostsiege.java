@@ -28,10 +28,14 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.item.ItemStack;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.WeakHashMap;
 
 public final class Frostsiege {
@@ -43,8 +47,28 @@ public final class Frostsiege {
     private static final double RITUAL_OWNER_RANGE = 32.0;
     private static final double RITUAL_PLAYER_RANGE = 16.0;
     private static final Map<ServerWorld, List<Siege>> ACTIVE = new WeakHashMap<>();
+    // Rewards for players who were dead at victory, handed out once they respawn
+    private static final Map<UUID, List<ItemStack>> PENDING_REWARDS = new HashMap<>();
 
     private Frostsiege() {
+    }
+
+    static void queueReward(UUID playerId, ItemStack stack) {
+        PENDING_REWARDS.computeIfAbsent(playerId, id -> new ArrayList<>()).add(stack);
+    }
+
+    private static void deliverPendingRewards(ServerWorld world) {
+        if (PENDING_REWARDS.isEmpty() || world.getTime() % 20 != 0) {
+            return;
+        }
+        PENDING_REWARDS.entrySet().removeIf(entry -> {
+            ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(entry.getKey());
+            if (player == null || !player.isAlive()) {
+                return false;
+            }
+            entry.getValue().forEach(stack -> player.getInventory().offerOrDrop(stack));
+            return true;
+        });
     }
 
     private static FrostsiegeConfig config() {
@@ -55,6 +79,7 @@ public final class Frostsiege {
         if (world.getRegistryKey() != World.OVERWORLD) {
             return;
         }
+        deliverPendingRewards(world);
         List<Siege> sieges = ACTIVE.get(world);
         if (sieges != null) {
             for (Iterator<Siege> iterator = sieges.iterator(); iterator.hasNext(); ) {
