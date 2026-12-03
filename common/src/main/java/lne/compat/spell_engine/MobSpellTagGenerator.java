@@ -28,6 +28,7 @@ public class MobSpellTagGenerator extends FabricTagProvider<Spell> {
         tag("general_frozen_magician", "secondary", "wizards:frost_nova", "wizards:frost_spikes", "wizards:frost_shield");
         tag("monarchs_soldier", "secondary", "rogues:charge");
         tag("general_monarchs_soldier", "secondary", "rogues:charge", "rogues:shout", "rogues:mortal_strike");
+        tag("monarchs_guard", "secondary");
         tag("general_monarchs_guard", "secondary", "rogues:charge", "rogues:throw_net");
         tag("frozen_ranger", "secondary", "archers_expansion:arctic_volley");
         tag("general_frozen_ranger", "secondary", "archers_expansion:arctic_volley", "archers_expansion:enchanted_crystal_arrow", "archers:rain_of_arrows");
