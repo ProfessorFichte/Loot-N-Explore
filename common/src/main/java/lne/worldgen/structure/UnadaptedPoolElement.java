@@ -32,6 +32,10 @@ public class UnadaptedPoolElement extends StructurePoolElement {
         this.element = element;
     }
 
+    public StructurePoolElement element() {
+        return this.element;
+    }
+
     @Override
     public Vec3i getStart(StructureTemplateManager manager, BlockRotation rotation) {
         return this.element.getStart(manager, rotation);

@@ -9,6 +9,11 @@
             "entity": "this",
             "predicate": {
               "location": {
+                "position": {
+                  "y": {
+                    "max": -25.0
+                  }
+                },
                 "structures": "loot_n_explore:frozen_depths/glacial_tomb"
               }
             }

@@ -4,7 +4,7 @@
   "biomes": "#loot_n_explore:has_structure/icy_dungeons",
   "start_pool": "loot_n_explore:frozen_depths/glacial_tomb/entrance_room",
   "start_jigsaw_name": "glacial_tomb:stairs_bottom",
-  "size": 8,
+  "size": 11,
   "start_height": {
     "type": "minecraft:uniform",
     "min_inclusive": {
@@ -16,8 +16,19 @@
   },
   "terrain_adaptation": "encapsulate",
   "max_distance_from_center": 116,
-  "required_pool": "loot_n_explore:frozen_depths/glacial_tomb/loot_room",
-  "attempts": 20,
+  "guaranteed_room": {
+    "pool": "loot_n_explore:frozen_depths/glacial_tomb/loot_room",
+    "rooms_before": 10,
+    "counted_pools": [
+      "loot_n_explore:frozen_depths/glacial_tomb/rooms"
+    ],
+    "max_count": 1,
+    "strict": true,
+    "branch_depth": 4,
+    "path_budget": 512
+  },
+  "max_pieces": 160,
+  "attempts": 5,
   "stairway": {
     "element": {
       "element_type": "minecraft:single_pool_element",
@@ -26,6 +37,16 @@
       "projection": "rigid"
     },
     "top_offset": -2
+  },
+  "max_stairway_segments": 30,
+  "surface_piece": {
+    "pool": "loot_n_explore:frozen_depths/glacial_tomb/entrance",
+    "jigsaw": "glacial_tomb:stairs_top"
+  },
+  "surface_check": {
+    "max_anchor_deviation": 16,
+    "max_spread": 64,
+    "use_median": true
   },
   "avoid_biomes": {
     "biomes": "#loot_n_explore:frozen_depths/glacial_tomb_blocked_underground",
@@ -45,6 +66,12 @@
         },
         {
           "type": "loot_n_explore:monarchs_soldier",
+          "weight": 1,
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "type": "loot_n_explore:frost_hound",
           "weight": 1,
           "minCount": 1,
           "maxCount": 1

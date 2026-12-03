@@ -2,6 +2,7 @@ package lne.entity;
 
 import lne.LneMod;
 import lne.config.FrozenDepthsConfig;
+import lne.worldgen.structure.SkullFoundationPiece;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnLocation;
 import net.minecraft.entity.SpawnLocationTypes;
@@ -9,13 +10,21 @@ import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.SpawnRestriction;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.structure.StructurePiece;
+import net.minecraft.structure.StructureStart;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.ServerWorldAccess;
+import net.minecraft.world.gen.structure.Structure;
 
 public final class StructureSpawnRules {
+    private static final RegistryKey<Structure> GLACIAL_TOMB = RegistryKey.of(RegistryKeys.STRUCTURE, LneMod.id("frozen_depths/glacial_tomb"));
+
     private StructureSpawnRules() {
     }
 
@@ -43,6 +52,9 @@ public final class StructureSpawnRules {
         if (reason != SpawnReason.NATURAL) {
             return true;
         }
+        if (!fitsTombLayer(type, world, pos)) {
+            return false;
+        }
         FrozenDepthsConfig config = LneMod.frozenDepthsConfig != null ? LneMod.frozenDepthsConfig.value : new FrozenDepthsConfig();
         if (random.nextFloat() >= config.structure_natural_spawn_chance) {
             return false;
@@ -50,5 +62,29 @@ public final class StructureSpawnRules {
         double radius = config.structure_natural_spawn_check_radius;
         return world.getEntitiesByClass(HostileEntity.class, new Box(pos).expand(radius), entity -> true).size()
                 < config.structure_natural_spawn_max_nearby;
+    }
+
+    // The glacial tomb shares one spawn list between the skull on the surface and the halls below.
+    // Frost hounds stay in the skull, soldiers stay down in the tomb.
+    private static boolean fitsTombLayer(EntityType<?> type, ServerWorldAccess world, BlockPos pos) {
+        boolean hound = type == ModEntities.FROST_HOUND;
+        if (!hound && type != ModEntities.MONARCHS_SOLDIER) {
+            return true;
+        }
+        ServerWorld server = world.toServerWorld();
+        Structure tomb = server.getRegistryManager().get(RegistryKeys.STRUCTURE).get(GLACIAL_TOMB);
+        if (tomb == null) {
+            return true;
+        }
+        StructureStart start = server.getStructureAccessor().getStructureAt(pos, tomb);
+        if (!start.hasChildren()) {
+            return true;
+        }
+        for (StructurePiece piece : start.getChildren()) {
+            if (piece instanceof SkullFoundationPiece foundation) {
+                return hound == pos.getY() >= foundation.skullMinY();
+            }
+        }
+        return true;
     }
 }

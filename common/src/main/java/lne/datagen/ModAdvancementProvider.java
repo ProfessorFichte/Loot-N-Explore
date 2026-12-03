@@ -21,6 +21,7 @@ import net.minecraft.predicate.NbtPredicate;
 import net.minecraft.predicate.StatePredicate;
 import net.minecraft.predicate.entity.EntityPredicate;
 import net.minecraft.predicate.entity.EntityTypePredicate;
+import net.minecraft.predicate.NumberRange;
 import net.minecraft.predicate.entity.LocationPredicate;
 import net.minecraft.predicate.item.ItemPredicate;
 import net.minecraft.registry.Registries;
@@ -40,6 +41,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.UnaryOperator;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -122,6 +124,10 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
     }
 
     private static Criteria atStructures(String... structurePaths) {
+        return atStructures(UnaryOperator.identity(), structurePaths);
+    }
+
+    private static Criteria atStructures(UnaryOperator<LocationPredicate.Builder> location, String... structurePaths) {
         return lookup -> {
             var structures = lookup.getWrapperOrThrow(RegistryKeys.STRUCTURE);
             RegistryEntryOwner<Structure> owner = lookup.getOps(JsonOps.INSTANCE).getOwner(RegistryKeys.STRUCTURE).orElse(structures);
@@ -133,7 +139,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                         .<RegistryEntry<Structure>>map(entry -> entry)
                         .orElseGet(() -> RegistryEntry.Reference.standAlone(owner, key));
                 criteria.put(path.substring(path.lastIndexOf('/') + 1),
-                        TickCriterion.Conditions.createLocation(LocationPredicate.Builder.createStructure(structure)));
+                        TickCriterion.Conditions.createLocation(location.apply(LocationPredicate.Builder.createStructure(structure))));
             }
             return criteria;
         };
@@ -657,7 +663,8 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
             "frozen_trial_spawner",
             AdvancementFrame.TASK,
             true, true, false, null,
-            atStructures("frozen_depths/glacial_tomb"),
+            // The skull and the upper stairway belong to the tomb too, so only the halls below Y -25 count.
+            atStructures(location -> location.y(NumberRange.DoubleRange.atMost(-25)), "frozen_depths/glacial_tomb"),
             null
         ));
 
