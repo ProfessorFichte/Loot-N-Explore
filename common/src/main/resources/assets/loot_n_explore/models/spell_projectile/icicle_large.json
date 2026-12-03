@@ -4,8 +4,8 @@
 	"ambientocclusion": false,
 	"texture_size": [32, 32],
 	"textures": {
-		"0": "loot_n_explore:block/frozen_depths/icicle_large",
-		"particle": "loot_n_explore:block/frozen_depths/icicle_large"
+		"0": "loot_n_explore:spell_projectile/icicle_large",
+		"particle": "loot_n_explore:spell_projectile/icicle_large"
 	},
 	"elements": [
 		{
