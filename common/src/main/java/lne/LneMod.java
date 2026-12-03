@@ -71,6 +71,8 @@ public class LneMod {
 		villageConfig.refresh();
 		entityAttributeConfig.refresh();
 		migrateLegacyEntityIds(entityAttributeConfig.value);
+		addMissingLoadoutKeys(entityAttributeConfig.value, "loot_n_explore:monarchs_soldier", FrozenDepthsTuning.monarchsSoldier(new EntityAttributeConfig.Entry()));
+		addMissingLoadoutKeys(entityAttributeConfig.value, "loot_n_explore:general_monarchs_soldier", FrozenDepthsTuning.generalMonarchsSoldier(new EntityAttributeConfig.Entry()));
 		entityAttributeConfig.save();
 		RelicAbilities.loadConfig();
 		LNEFx.register();
@@ -95,6 +97,15 @@ public class LneMod {
 			}
 		});
 		config.entries = migrated;
+	}
+
+	private static void addMissingLoadoutKeys(EntityAttributeConfig config, String entityId, EntityAttributeConfig.Entry defaults) {
+		EntityAttributeConfig.Entry entry = config.entries.get(entityId);
+		if (entry == null || defaults.custom == null) return;
+		if (entry.custom == null) entry.custom = new LinkedHashMap<>();
+		for (var value : defaults.custom.entrySet()) {
+			if (value.getKey().startsWith("loadout_")) entry.custom.putIfAbsent(value.getKey(), value.getValue());
+		}
 	}
 
 	private static EntityAttributeConfig seededEntityAttributeDefaults() {

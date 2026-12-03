@@ -1,6 +1,6 @@
 <div align="center" style="text-align:center">
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/loot_n_explore_banner.png" alt="Loot &amp; Explore">
-<h1>💎 Make exploration more fun & rewarding! </h1>
+<h1>Make exploration more fun & rewarding!</h1>
 <a href="https://www.curseforge.com/minecraft/mc-mods/loot-n-explore"><img src="https://img.shields.io/badge/curseforge-black?style=for-the-badge&amp;logo=curseforge&amp;labelColor=black&amp;color=grey" alt="CurseForge"></a> <a href="https://modrinth.com/mod/loot-n-explore"><img src="https://img.shields.io/badge/modrinth-black?style=for-the-badge&amp;logo=modrinth&amp;labelColor=black&amp;color=grey" alt="Modrinth"></a> <a href="https://discord.com/invite/AShKd5XrTu"><img src="https://img.shields.io/discord/1209063880790376468?style=for-the-badge&amp;logo=discord&amp;label=discord&amp;labelColor=black&amp;color=grey" alt="Discord"></a> <a href="https://ko-fi.com/fichteee"><img src="https://img.shields.io/badge/donations-black?style=for-the-badge&amp;logo=kofi&amp;labelColor=black&amp;color=grey" alt="Ko-fi"></a> <a href="https://github.com/ProfessorFichte/Loot-N-Explore"><img src="https://img.shields.io/badge/github-black?style=for-the-badge&amp;logo=github&amp;labelColor=black&amp;color=grey" alt="GitHub"></a>
 </div>
 
@@ -8,7 +8,7 @@
 
 ## 📂 Installation
 
-### 🚨 Required Mods
+### Required Mods
 
 <table>
 <thead><tr><th>Mod</th><th>Download</th></tr></thead>
@@ -17,7 +17,7 @@
 <tr><td><b>Structure Pool API</b></td><td><a href="https://www.curseforge.com/minecraft/mc-mods/structure-pool-api"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/structure-pool-api"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
 </tbody></table>
 
-### 👍 Highly Recommended / Compatibility Mods
+### Highly Recommended / Compatibility Mods
 
 <details>
 <summary><b>Show recommended &amp; compatible mods</b></summary>
@@ -43,13 +43,13 @@
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/generic/banner_lne.png" alt="The Frozen Depths">
 </div>
 
-### 💎 Loot and Explore enhances your journey through Minecraft with cozy Inns to rest in, hidden loot and powerful Relics & Weapons. Dive into story-driven chapters with new structures, challenging dungeons and monsters.
+### Loot and Explore enhances your journey through Minecraft with cozy Inns to rest in, hidden loot and powerful Relics & Weapons. Dive into story-driven chapters with new structures, challenging dungeons and monsters.
 
 ---
 
 ## 🗺️ Exploration Content
 
-### 🏚️ Take a rest, grab a drink and prepare for adventure at an Inn!
+### Take a rest, grab a drink and prepare for adventure at an Inn!
 * Inns can be found around the Overworld, and small ones also appear in villages.
 * Trade with the Innkeeper to receive food and drinks that buff you for a certain duration.
 
@@ -57,7 +57,7 @@
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/generic/consumables_showcase.png" alt="Food and drinks of Loot &amp; Explore">
 </div>
 
-### 📖 Suspicious Bookshelves
+### Suspicious Bookshelves
 * Suspicious Bookshelves are injected into Minecraft's structures, such as the Woodland Mansion and the Stronghold library.
 * Brush the dust off these bookshelves to receive powerful loot, like enchanted books and spell scrolls (if Spell Engine content mods are installed).
 
@@ -65,7 +65,7 @@
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/generic/sus_bookshelf_showcase.png" alt="Suspicious Bookshelves in a library">
 </div>
 
-### ⚔️ Relics & Equipment
+### Relics & Equipment
 * Powerful relics with attribute bonuses and passive abilities are scattered around the world to encourage exploration.
 * Relics can be crafted into themed Smithing Templates. Combine one with a strong relic dropped by a boss monster to craft a powerful weapon.
 * Advancements and item tooltips guide you to where these items can be found.
@@ -90,11 +90,11 @@
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/frozen_depths/banner_frozen_depths.png" alt="The Frozen Depths">
 </div>
 
-### ⚠️ Spoilers
+### Spoilers
 <details>
 <summary><b>Click to reveal the Frozen Depths content</b></summary>
 
-#### 🧊 An ancient cold curse lies on these abandoned structures
+#### An ancient cold curse lies on these abandoned structures
 * Find challenging structures in cold biomes, filled with mindless cursed beings whose only goal is to kill everything alive.
 * Master frozen trials and earn keys to open frozen vaults for awesome rewards.
 * Explore the structures to find out who is responsible and how these poor beings fell under the curse of winter.
@@ -104,7 +104,7 @@
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/frozen_depths/castle_structure_preview.png" alt="Monarch's Castle">
 </div>
 
-#### 💀 Meet the monsters cursed by the cold!
+#### Meet the monsters cursed by the cold!
 * 7 new frosty entities have been added to the game, each with their own challenging moveset.
 * 4 of them have a tougher Demi-Boss variant with enhanced abilities.
 * You can encounter them while traveling through the new structures or by starting a new event, the "Eternal Frostsiege".
@@ -114,7 +114,7 @@
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/frozen_depths/frozen_depths_monster.png" alt="The frozen army">
 </div>
 
-#### ⚔️ Frozen Depths Equipment
+#### Frozen Depths Equipment
 * A Glacial relic and weapon theme has been added for the Frozen Depths chapter.
 * These items come with cold abilities that freeze your foes and overwhelm them with the cold.
 
@@ -122,7 +122,7 @@
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/frozen_depths/glacial_item_theme.png" alt="Glacial weapons and Frost Relics">
 </div>
 
-#### 👑 The King Cursed by Winter
+#### The King Cursed by Winter
 * Who is the unknown king from the past who caused all these abandoned structures and cursed beings?
 * Where is he, and who cursed him?
 
@@ -165,6 +165,8 @@
 <tr><td>Eternal Frostsiege</td><td><code>config/loot_n_explore/frozen_depths/frostsiege.json</code></td></tr>
 </tbody></table>
 
+The Glacial Tomb can be tuned with a datapack: how many rooms lie in front of the boss room (`guaranteed_room`, 0 to 19, default 10), how long the stairway may get (`max_stairway_segments`, default 30) and how often a layout gets rebuilt (`attempts`, 1 to 8). The tomb can't grow further than 116 blocks from its entrance, so it usually reaches 4 to 5 rooms in a row. Details are in the wiki.
+
 </details>
 
 ---
@@ -191,7 +193,7 @@
 ---
 
 <div align="center" style="text-align:center">
-<h3>🧙‍♂️ Check out my other RPG-themed mods!</h3>
+<h3>Check out my other RPG-themed mods!</h3>
 <!-- BANNERS:own -->
 <table>
 <tbody>
@@ -204,7 +206,7 @@
 </div>
 
 <div align="center" style="text-align:center">
-<h3>✨ Discover more of the RPG Series by Daedelus</h3>
+<h3>Discover more of the RPG Series by Daedelus</h3>
 <!-- BANNERS:series -->
 <table>
 <tbody>
@@ -217,7 +219,7 @@
 </div>
 
 <div align="center" style="text-align:center">
-<h3>🌟 More RPG content by other Spell Engine devs</h3>
+<h3>More RPG content by other Spell Engine devs</h3>
 <!-- BANNERS:others -->
 <table>
 <tbody>
@@ -230,5 +232,5 @@
 ---
 
 <div align="center" style="text-align:center">
-<p>💬 Questions, bugs or ideas? Join the <a href="https://discord.com/invite/AShKd5XrTu">Discord</a> or open an issue on <a href="https://github.com/ProfessorFichte/Loot-N-Explore/issues">GitHub</a>.</p>
+<p>Questions, bugs or ideas? Join the <a href="https://discord.com/invite/AShKd5XrTu">Discord</a> or open an issue on <a href="https://github.com/ProfessorFichte/Loot-N-Explore/issues">GitHub</a>.</p>
 </div>

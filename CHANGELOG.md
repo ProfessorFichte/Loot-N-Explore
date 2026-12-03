@@ -3,6 +3,30 @@
 All notable changes to Loot & Explore are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.2+1.21.1]
+
+### Added
+
+- Monarch's Soldiers can now spawn with different weapons when Better Combat is installed: Paladins adds the Iron Claymore, Iron Mace and Iron Great Hammer, Rogues & Warriors the Iron Glaive and Iron Double Axe, and some Soldiers fight with two swords.
+- General Haldrec always keeps his shield. With Paladins installed it is an Iron Kite Shield, and he can also show up with an Iron Mace
+- Mod weapons have a small chance to drop when a player kills the mob (Soldier 5 %, General 10 %, Kite Shield 10 %)
+- Every Glacial Tomb now has exactly one boss room, and it always sits behind the set number of rooms (10 by default). Spots where the tomb can't fit that many rooms simply stay empty
+- New datapack fields for the Glacial Tomb: `guaranteed_room`, `surface_piece` (with `foundation`), `surface_check`, `max_pieces`, `max_stairway_segments` and `attempts` (details soon available in the wiki)
+
+### Changed
+
+- Soldiers and Generals only block with a shield in their offhand
+- The Glacial Skull is now the entrance of the Glacial Tomb and generates together with it. `/locate structure loot_n_explore:frozen_depths/glacial_skull` doesn't find anything anymore, locate the Glacial Tomb instead
+- The skull now blends into the landscape: the ground around it slopes smoothly up or down to the surrounding terrain, even on steep hillsides, instead of leaving a cliff or a step at the edge
+- Frost Hounds only spawn around the skull, Monarch's Soldiers only down in the tomb
+- The "Icy Mass Grave" advancement needs you to reach the tomb itself, the skull and the stairway don't count anymore
+
+### Fixed
+
+- A Glacial Skull no longer generates without the Glacial Tomb below it
+- Glacial Skulls no longer end up sunk into cave openings or holes in the ground
+- The large icicle spell projectile model pointed at a texture that doesn't exist
+
 ## [1.1.1+1.21.1]
 
 ### Added
@@ -11,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Monarch's Frost Staff is now always a Spell Engine spell container (unless Spell Engine content is disabled in the config): Icicle Barrage by default, with Wizards installed you can also pick Frostbolt
 - Frozen trial spawner loot tables moved to `spawners/frozen_depths/` like all other Frozen Depths tables: `spawners/frozen_depths/key`, `spawners/frozen_depths/ominous/key` and `spawners/frozen_depths/traps/all`
 
 ### Fixed

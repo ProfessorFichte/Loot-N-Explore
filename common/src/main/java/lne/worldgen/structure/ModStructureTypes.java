@@ -3,6 +3,7 @@ package lne.worldgen.structure;
 import lne.LneMod;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.structure.StructurePieceType;
 import net.minecraft.structure.pool.StructurePoolElementType;
 import net.minecraft.world.gen.structure.StructureType;
 
@@ -14,6 +15,7 @@ public class ModStructureTypes {
             () -> GroundedPoolElement.CODEC;
     public static final StructurePoolElementType<UnadaptedPoolElement> UNADAPTED =
             () -> UnadaptedPoolElement.CODEC;
+    public static final StructurePieceType SKULL_FOUNDATION = SkullFoundationPiece::new;
 
     public static void register() {
         Registry.register(
@@ -30,6 +32,11 @@ public class ModStructureTypes {
                 Registries.STRUCTURE_POOL_ELEMENT,
                 LneMod.id("unadapted"),
                 UNADAPTED
+        );
+        Registry.register(
+                Registries.STRUCTURE_PIECE,
+                LneMod.id("skull_foundation"),
+                SKULL_FOUNDATION
         );
     }
 }

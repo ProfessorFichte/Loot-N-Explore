@@ -6,7 +6,6 @@ import lne.internal.ability.TriggerType;
 import lne.entity.frozen_depths.projectile.TrackingIcicleEntity;
 import lne.item.relics.RelicTooltips;
 import lne.config.TweaksConfig;
-import lne.internal.platform.LNEPlatform;
 import lne.item.weapons.WeaponAbilities;
 import com.mrpg_lib.fx.FxParams;
 import com.mrpg_lib.fx.MrpgFx;
@@ -31,7 +30,7 @@ public class StaffItem extends Item {
     }
 
     public static boolean hasSpellEngineSpell() {
-        return TweaksConfig.weaponAbilities() && TweaksConfig.spellEngineAbilities() && LNEPlatform.isModLoaded("wizards");
+        return TweaksConfig.weaponAbilities() && TweaksConfig.spellEngineAbilities();
     }
 
     private static boolean abilityActive() {
