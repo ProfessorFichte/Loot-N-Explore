@@ -2,6 +2,7 @@ package lne.entity.frozen_depths;
 
 import com.mrpg_lib.entity.config.EntityAttributeConfig.Entry;
 import com.mrpg_lib.entity.config.EntityAttributeConfig.EquipmentValue;
+import lne.entity.frozen_depths.mob.monarchs_soldier.SoldierLoadouts;
 import net.minecraft.entity.EquipmentSlot;
 
 public final class FrozenDepthsTuning {
@@ -217,11 +218,11 @@ public final class FrozenDepthsTuning {
     }
 
     public static Entry monarchsSoldier(Entry entry) {
-        return soldier(entry, 3, 200);
+        return SoldierLoadouts.defaults(soldier(entry, 3, 200), SoldierLoadouts.SOLDIER, "minecraft:shield", 0.05, 0.10);
     }
 
     public static Entry generalMonarchsSoldier(Entry entry) {
-        return soldier(entry, 4, 120);
+        return SoldierLoadouts.defaults(soldier(entry, 4, 120), SoldierLoadouts.GENERAL, "paladins:iron_kite_shield", 0.10, 0.10);
     }
 
     private static Entry soldier(Entry entry, double aoeSwingRange, int spellCooldown) {

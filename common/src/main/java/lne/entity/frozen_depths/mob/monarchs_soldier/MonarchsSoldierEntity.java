@@ -43,6 +43,7 @@ import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.mob.SkeletonEntity;
 import net.minecraft.entity.passive.IronGolemEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.LocalDifficulty;
@@ -53,6 +54,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class MonarchsSoldierEntity extends SkeletonEntity implements ISpellCasterEntity {
@@ -83,6 +85,8 @@ public class MonarchsSoldierEntity extends SkeletonEntity implements ISpellCaste
     private EntityAttributeConfig.Entry tuningFallback;
     private boolean spellCasting;
     private final CastingBodyLock castingBodyLock = new CastingBodyLock(this, SPELL_CASTING);
+    private boolean loadoutRolled;
+    private String loadout = SoldierLoadouts.STANDARD;
 
     public MonarchsSoldierEntity(EntityType<? extends SkeletonEntity> entityType, World world) {
         super(entityType, world);
@@ -199,7 +203,39 @@ public class MonarchsSoldierEntity extends SkeletonEntity implements ISpellCaste
     public EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty, SpawnReason spawnReason, @Nullable EntityData entityData) {
         EntityData data = super.initialize(world, difficulty, spawnReason, entityData);
         EntityAttributeApplier.apply(this, LneMod.entityAttributeConfig != null ? LneMod.entityAttributeConfig.value : null, attributeFallback());
+        rollLoadout();
         return data;
+    }
+
+    private void rollLoadout() {
+        this.loadout = SoldierLoadouts.roll(this, tuning(), loadoutScenarios(), usesBetterCombat(), shieldOnStandardLoadout());
+        this.loadoutRolled = true;
+    }
+
+    protected List<SoldierLoadouts.Scenario> loadoutScenarios() {
+        return SoldierLoadouts.SOLDIER;
+    }
+
+    protected boolean shieldOnStandardLoadout() {
+        return false;
+    }
+
+    public boolean hasShield() {
+        return SoldierLoadouts.isShield(this.getOffHandStack());
+    }
+
+    @Override
+    public void writeCustomDataToNbt(NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        nbt.putBoolean("lne_loadout_rolled", this.loadoutRolled);
+        nbt.putString("lne_loadout", this.loadout);
+    }
+
+    @Override
+    public void readCustomDataFromNbt(NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+        this.loadoutRolled = nbt.getBoolean("lne_loadout_rolled");
+        this.loadout = nbt.contains("lne_loadout") ? nbt.getString("lne_loadout") : SoldierLoadouts.STANDARD;
     }
 
     protected EntityAttributeConfig.Entry attributeFallback() {
@@ -250,7 +286,7 @@ public class MonarchsSoldierEntity extends SkeletonEntity implements ISpellCaste
 
     @Override
     public boolean damage(DamageSource source, float amount) {
-        if (isBlocking() && !source.isIn(DamageTypeTags.BYPASSES_SHIELD)) {
+        if (isBlocking() && hasShield() && !source.isIn(DamageTypeTags.BYPASSES_SHIELD)) {
             Entity origin = source.getSource() != null ? source.getSource() : source.getAttacker();
             if (origin != null) {
                 Vec3d attackDir = origin.getPos().subtract(this.getPos()).multiply(1.0, 0.0, 1.0).normalize();
@@ -299,10 +335,20 @@ public class MonarchsSoldierEntity extends SkeletonEntity implements ISpellCaste
 
     @Override
     public void tick() {
+        if (!this.getWorld().isClient && !this.loadoutRolled) {
+            // Mobs that skipped initialize (summoned with NBT, spawner data with equipment, old saves) get their loadout here.
+            if (this.getMainHandStack().isEmpty() && this.getOffHandStack().isEmpty()) {
+                EntityAttributeApplier.apply(this, LneMod.entityAttributeConfig != null ? LneMod.entityAttributeConfig.value : null, attributeFallback());
+                rollLoadout();
+            } else {
+                this.loadoutRolled = true;
+            }
+        }
         super.tick();
         this.castingBodyLock.tick();
 
         if (!this.getWorld().isClient) {
+            if (isBlocking() && !hasShield()) setBlocking(false);
             if (aoeCooldown > 0) aoeCooldown--;
             if (blockCooldown > 0) blockCooldown--;
             if (postActionCooldown > 0) postActionCooldown--;
@@ -455,7 +501,7 @@ public class MonarchsSoldierEntity extends SkeletonEntity implements ISpellCaste
 
         @Override
         public boolean canStart() {
-            if (soldier.isBlocking() || soldier.isPerformingAoe() || soldier.spellCasting || soldier.blockCooldown > 0
+            if (!soldier.hasShield() || soldier.isBlocking() || soldier.isPerformingAoe() || soldier.spellCasting || soldier.blockCooldown > 0
                     || !soldier.tuning().getBoolean(FrozenDepthsTuning.SHIELD_BLOCK_ENABLED, true)) {
                 return false;
             }

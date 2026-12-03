@@ -12,9 +12,21 @@ import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.mob.SkeletonEntity;
 import net.minecraft.world.World;
 
+import java.util.List;
+
 public class GeneralMonarchsSoldierEntity extends MonarchsSoldierEntity {
     public GeneralMonarchsSoldierEntity(EntityType<? extends SkeletonEntity> entityType, World world) {
         super(entityType, world);
+    }
+
+    @Override
+    protected List<SoldierLoadouts.Scenario> loadoutScenarios() {
+        return SoldierLoadouts.GENERAL;
+    }
+
+    @Override
+    protected boolean shieldOnStandardLoadout() {
+        return true;
     }
 
     @Override
