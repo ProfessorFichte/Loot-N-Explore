@@ -156,10 +156,10 @@ public class CommonItems {
             "Frozen Bow", new ItemModelType.Bow("item/weapons/frozen_depths/"));
 
 
-    public static final Entry FROSTSIEGE_BAG_T1 = lootBag("frostsiege_bag_t1", "Frostsiege Bag I", Rarity.COMMON, LneLootTables.FROSTSIEGE_BAG_T1, 2);
-    public static final Entry FROSTSIEGE_BAG_T2 = lootBag("frostsiege_bag_t2", "Frostsiege Bag II", Rarity.UNCOMMON, LneLootTables.FROSTSIEGE_BAG_T2, 3);
-    public static final Entry FROSTSIEGE_BAG_T3 = lootBag("frostsiege_bag_t3", "Frostsiege Bag III", Rarity.RARE, LneLootTables.FROSTSIEGE_BAG_T3, 4);
-    public static final Entry FROSTSIEGE_BAG_T4 = lootBag("frostsiege_bag_t4", "Frostsiege Bag IV", Rarity.EPIC, LneLootTables.FROSTSIEGE_BAG_T4, 4);
+    public static final Entry FROSTSIEGE_BAG_T1 = lootBag("frostsiege_bag_t1", "Frostsiege Loot Bag I", Rarity.COMMON, LneLootTables.FROSTSIEGE_BAG_T1, 2);
+    public static final Entry FROSTSIEGE_BAG_T2 = lootBag("frostsiege_bag_t2", "Frostsiege Loot Bag II", Rarity.UNCOMMON, LneLootTables.FROSTSIEGE_BAG_T2, 3);
+    public static final Entry FROSTSIEGE_BAG_T3 = lootBag("frostsiege_bag_t3", "Frostsiege Loot Bag III", Rarity.RARE, LneLootTables.FROSTSIEGE_BAG_T3, 4);
+    public static final Entry FROSTSIEGE_BAG_T4 = lootBag("frostsiege_bag_t4", "Frostsiege Loot Bag IV", Rarity.EPIC, LneLootTables.FROSTSIEGE_BAG_T4, 4);
     public static final List<Entry> FROSTSIEGE_BAGS = List.of(FROSTSIEGE_BAG_T1, FROSTSIEGE_BAG_T2, FROSTSIEGE_BAG_T3, FROSTSIEGE_BAG_T4);
 
     private static Entry lootBag(String name, String translation, Rarity rarity, RegistryKey<LootTable> table, int requiredSlots) {

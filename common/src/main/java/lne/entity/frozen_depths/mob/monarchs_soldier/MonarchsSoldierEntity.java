@@ -1,5 +1,6 @@
 package lne.entity.frozen_depths.mob.monarchs_soldier;
 
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.loot.LootTable;
 import net.minecraft.registry.RegistryKey;
 import lne.util.LneLootTables;
@@ -441,6 +442,7 @@ public class MonarchsSoldierEntity extends SkeletonEntity implements ISpellCaste
                     && soldier.postActionCooldown <= 0
                     && !soldier.isBlocking()
                     && !soldier.spellCasting
+                    && soldier.getMainHandStack().isIn(ItemTags.SWORDS)
                     && soldier.tuning().getBoolean(FrozenDepthsTuning.AOE_SWING_ENABLED, true);
         }
 

@@ -108,7 +108,7 @@ Only when the mod is installed; each one can be turned off in the tweaks config.
 ## Eternal Frostsiege
 * The siege can be triggered by traveling through cold or icy biomes with the *Monarch's Crown*, or by burning *Cryo Essence* in a fire in these biomes.
 * Portals open around you, and the frozen army comes through in waves until the siege is over.
-* Win the siege and everyone who was in range during the fight gets a Frostsiege Bag. If you died during the siege, you get it after you respawn. XP is still given right when you win.
+* Win the siege and everyone who was in range during the fight gets a Frostsiege Loot Bag. If you died during the siege, you get it after you respawn. XP is still given right when you win.
 * The tier follows the difficulty: Easy gives Bag I, Normal Bag II, Hard Bag III. A Bad Omen raises it by one, so Hard with Bad Omen gives Bag IV.
 * Bags stack up to 64. Right-click opens one, sneak-right-click opens as many as fit. Opening needs free slots: 2 for Bag I, 3 for Bag II, 4 for Bag III and IV. If there's not enough room you get a message and nothing is used up.
 * Each bag holds a few stacks of materials and a better item like Frozen Depths weapons, enchanted armor or potions. Bag III and IV can also contain Relics and RPG Series gear, Bag IV even an Enchanted Golden Apple, a Heavy Core or a music disc.

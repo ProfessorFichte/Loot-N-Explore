@@ -35,8 +35,6 @@ public class RelicLootConfig {
         drop(config, "loot_n_explore:vaults/frozen_depths/frost_tower/reward_ominous", 0.75F, "glacier_shard");
         drop(config, "loot_n_explore:vaults/frozen_depths/glacial_tomb/reward", 0.75F, "frozen_rib");
         drop(config, "loot_n_explore:vaults/frozen_depths/glacial_tomb/reward_ominous", 1.0F, "frozen_rib");
-        drop(config, "loot_n_explore:gameplay/loot_bags/frostsiege_t3", 0.3F, "glacier_shard");
-        drop(config, "loot_n_explore:gameplay/loot_bags/frostsiege_t4", 0.5F, "frozen_rib");
 
         return config;
     }

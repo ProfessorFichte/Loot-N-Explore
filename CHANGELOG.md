@@ -11,8 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - General Haldrec always keeps his shield. With Paladins installed it is an Iron Kite Shield, and he can also show up with an Iron Mace
 - Mod weapons have a small chance to drop when a player kills the mob (Soldier 5 %, General 10 %, Kite Shield 10 %)
 - Every Glacial Tomb now has exactly one boss room, and it always sits behind the set number of rooms (10 by default). Spots where the tomb can't fit that many rooms simply stay empty
-- New datapack fields for the Glacial Tomb: `guaranteed_room`, `surface_piece` (with `foundation`), `surface_check`, `max_pieces`, `max_stairway_segments` and `attempts` (details soon available in the wiki)
-- Frostsiege Bags: every player who fought in an Eternal Frostsiege gets a bag when you win. Four tiers (I to IV) depending on the difficulty and Bad Omen, they stack to 64 and open with right-click or sneak-right-click for all of them
+- New fields for the Glacial Tomb: `guaranteed_room`, `surface_piece` (with `foundation`), `surface_check`, `max_pieces`, `max_stairway_segments` and `attempts`
+- Frostsiege Loot Bags: every player who fought in an Eternal Frostsiege gets a bag when you win. Four tiers (I to IV) depending on the difficulty and Bad Omen, they stack to 64 and open with right-click or sneak-right-click for all of them
 
 ### Changed
 
@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The skull now blends into the landscape: the ground around it slopes smoothly up or down to the surrounding terrain, even on steep hillsides, instead of leaving a cliff or a step at the edge
 - Frost Hounds only spawn around the skull, Monarch's Soldiers only down in the tomb
 - The "Icy Mass Grave" advancement needs you to reach the tomb itself, the skull and the stairway don't count anymore
-- The Eternal Frostsiege reward is now a Frostsiege Bag instead of direct loot. XP is still given right when you win
+- The Eternal Frostsiege reward is now a Frostsiege Loot Bag instead of direct loot. XP is still given right when you win
 
 ### Fixed
 
