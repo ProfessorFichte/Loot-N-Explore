@@ -3,6 +3,12 @@
 All notable changes to Loot & Explore are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.3+1.21.1]
+
+### Fixed
+
+- Innkeeper food, drinks and bowls showed an effect duration 20 times too long in their tooltip (20 min to 1 h 20 min). The tooltip now shows the real duration of 1 to 4 minutes
+
 ## [1.1.2+1.21.1]
 
 ### Added

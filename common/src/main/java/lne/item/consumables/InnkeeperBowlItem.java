@@ -134,7 +134,7 @@ public class InnkeeperBowlItem extends Item {
                 effectText = Text.translatable("potion.withAmplifier", effectText, Text.translatable("potion.potency." + amplifier));
             }
             if (!instance.isDurationBelow(20)) {
-                effectText = Text.translatable("potion.withDuration", effectText, StatusEffectUtil.getDurationText(instance, 1.0f, 1.0f));
+                effectText = Text.translatable("potion.withDuration", effectText, StatusEffectUtil.getDurationText(instance, 1.0f, 20.0f));
             }
             tooltip.add(effectText.formatted(effect.getCategory().getFormatting()));
 
