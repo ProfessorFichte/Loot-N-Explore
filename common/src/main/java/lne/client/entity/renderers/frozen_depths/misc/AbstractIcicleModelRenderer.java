@@ -20,7 +20,6 @@ public abstract class AbstractIcicleModelRenderer<T extends Entity> extends Enti
     private static final Identifier TEXTURE = Identifier.of(MOD_ID, "textures/block/frozen_depths/sharp_icicles.png");
     private static final Identifier SPIKE_MODEL_ID = Identifier.of(MOD_ID, "block/frozen_depths/icicle_straight");
 
-    // spike model spans y=-16 to y=28 (2.75 blocks)
     private static final float MODEL_HEIGHT = 2.75F;
     protected static final int ICICLE_GLOW = 10;
 

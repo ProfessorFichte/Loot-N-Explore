@@ -41,13 +41,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-/**
- * Builds the tomb out of its jigsaw pieces.
- * Strict mode first searches a main path with exactly rooms_before rooms from the entrance to the guaranteed room,
- * backing out of dead ends, and grows side branches off that path afterwards.
- * Without strict mode every piece remembers how many rooms lie between it and the entrance.
- * The guaranteed room waits until enough rooms were placed, and gets put in afterwards if it is still missing.
- */
+// Strict mode first searches a main path of exactly rooms_before rooms to the guaranteed room, then grows side branches.
+// Without it, the guaranteed room waits until enough rooms exist and is swapped in afterwards if still missing.
 public final class TombJigsawAssembler {
 
     public record Boss(StructurePool pool, int roomsBefore, Set<StructurePool> countedPools, int maxCount, boolean strict, int branchDepth,
@@ -94,13 +89,11 @@ public final class TombJigsawAssembler {
     private record Candidate(StructurePoolElement element, StructurePool source, boolean fromFallback, boolean boss) {
     }
 
-    // A child piece worked out against its parent's jigsaw, not attached yet.
     private record Placement(StructureTemplate.StructureBlockInfo jigsaw, StructurePoolElement element, StructurePool source, boolean boss,
                              BlockPos origin, BlockBox box, BlockRotation rotation, int verticalOffset, int placedMinY, int childJigsawY,
                              int surface, BlockPos connector, List<StructureTemplate.StructureBlockInfo> childJigsaws) {
     }
 
-    // One step of the main path search, with the doors it still has to try.
     private final class Frame {
         final Placement placement;
         final BlockBox box;
@@ -263,11 +256,8 @@ public final class TombJigsawAssembler {
         return Optional.of(collect(startJigsaw, this.boss.get().roomsBefore()));
     }
 
-    /**
-     * Depth-first search for the main path, on plain boxes so dead ends are cheap to undo.
-     * Doors closer to the middle go first and doors leading outwards far from it go last, so the path curls up around the entrance.
-     * Once exactly rooms_before rooms are on the path, every open door of the current piece tries the guaranteed room.
-     */
+    // Depth-first on plain boxes so dead ends are cheap to undo.
+    // Doors closer to the middle go first, so the path curls up around the entrance.
     private List<Node> buildMainPath(Node root) {
         Boss boss = this.boss.get();
         PoolStructurePiece start = root.piece;
@@ -533,7 +523,6 @@ public final class TombJigsawAssembler {
 
             boolean bossJigsaw = this.boss.isPresent() && pool == this.boss.get().pool();
             List<Candidate> candidates = new ArrayList<>();
-            // Once enough rooms lie behind this piece, every open doorway tries the boss room first.
             if (!bossJigsaw && bossMissing() && bossAllowedAfter(node) && facing.getAxis().isHorizontal()) {
                 for (StructurePoolElement candidate : distinct(this.boss.get().pool().getElementIndicesInRandomOrder(this.random))) {
                     candidates.add(new Candidate(candidate, this.boss.get().pool(), false, true));
@@ -675,10 +664,7 @@ public final class TombJigsawAssembler {
         return id == null ? StructurePools.EMPTY : RegistryKey.of(RegistryKeys.TEMPLATE_POOL, id);
     }
 
-    /**
-     * Swaps a dead end for the boss room.
-     * Door caps and rooms that only lead to door caps qualify, the one whose room count is closest to the target wins.
-     */
+    // Door caps and rooms that only lead to door caps qualify, the one closest to the target room count wins.
     private boolean repairAtLeaf() {
         Boss boss = this.boss.get();
         List<Node> leaves = new ArrayList<>();

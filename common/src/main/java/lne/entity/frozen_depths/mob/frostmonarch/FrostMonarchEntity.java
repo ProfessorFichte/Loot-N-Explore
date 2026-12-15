@@ -115,8 +115,7 @@ public class FrostMonarchEntity extends SkeletonEntity implements ISpellCasterEn
     private final ServerBossBar bossBar;
     private int fakeDeathTimer = 0;
     private boolean introRequested;
-    // Store the damage source that triggered death. Cannot be saved to NBT, will be null after reload.
-    // Falls back to generic damage source if null.
+    // Not saved to NBT, so it is null after a reload and falls back to a generic damage source.
     private DamageSource lastFatalDamageSource = null;
 
     public final AnimationState idleAnimationState = new AnimationState();
@@ -1155,7 +1154,6 @@ public class FrostMonarchEntity extends SkeletonEntity implements ISpellCasterEn
         this.playSound(SoundEvents.BLOCK_GLASS_STEP, 0.3F, 0.7F);
     }
 
-    // Stand-ins until the custom death sounds exist.
     private void playDeathSequence(int tick) {
         switch (tick) {
             case 2 -> deathSound(SoundEvents.ENTITY_WITHER_SKELETON_DEATH, 1.5F, 0.5F);

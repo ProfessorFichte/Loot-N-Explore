@@ -116,7 +116,7 @@ public class IcicleGrowthProcessor extends StructureProcessor {
         for (int i = 0; i < size; i++) {
             BlockState current = world.getBlockState(mutable);
             if (!current.isAir() && !current.isOf(Blocks.CAVE_AIR)) {
-                break; // ran into existing structure content, stop the chain here
+                break;
             }
 
             BlockState icicleState = icicleBlock.getDefaultState()

@@ -13,7 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static lne.LneMod.MOD_ID;
 
-// Texture is 208x64: top 32 rows background, bottom 32 rows fill.
 @Mixin(BossBarHud.class)
 public class BossBarHudMixin {
 

@@ -75,8 +75,7 @@ public class MonarchsGuardEntity extends SkeletonEntity implements ISpellCasterE
     private int postActionCooldown = 0;
     private EntityAttributeConfig.Entry tuningFallback;
 
-    // Server-side only - lets the three special-attack goals below check each other's state so a
-    // higher-priority goal can't interrupt one that's already mid-windup/mid-action
+    // Server-side only: keeps a higher-priority special attack from interrupting one mid-action.
     private boolean stabbingActive = false;
     private boolean spellCasting;
     private final CastingBodyLock castingBodyLock = new CastingBodyLock(this, SPELL_CASTING);
@@ -385,10 +384,8 @@ public class MonarchsGuardEntity extends SkeletonEntity implements ISpellCasterE
                     chargeDir = target.getPos().subtract(guard.getPos()).normalize();
                     chargeTicks = 8;
 
-                    // Force-face the charge direction exactly at launch rather than trusting
-                    // look-control/body-control to have fully caught up - in rare cases (target
-                    // was near directly behind at windup start) body yaw can still be lagging,
-                    // making the model appear to charge backward even though velocity is correct.
+                    // Body yaw can still lag when the target was right behind at windup start,
+                    // so face the charge direction at launch or the model charges backward.
                     float launchYaw = (float) (Math.toDegrees(Math.atan2(-chargeDir.x, chargeDir.z)));
                     guard.setYaw(launchYaw);
                     guard.setBodyYaw(launchYaw);

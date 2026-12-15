@@ -65,10 +65,7 @@ public final class SoldierLoadouts {
                 .setCustom(SHIELD_DROP_CHANCE, shieldDropChance);
     }
 
-    /**
-     * Rolls one scenario and equips it on top of what the config equipment already put in the hands.
-     * The standard scenario keeps the config equipment, except that {@code shieldOnStandard} swaps in the configured shield.
-     */
+    // The standard scenario keeps the config equipment, except that shieldOnStandard swaps in the configured shield.
     public static String roll(MobEntity mob, CustomValues tuning, List<Scenario> scenarios, boolean betterCombat, boolean shieldOnStandard) {
         Scenario picked = pick(mob, tuning, scenarios);
         Item mainhand = picked.mainhand() != null ? resolve(tuning.getString(picked.mainhandKey(), picked.mainhand())) : null;

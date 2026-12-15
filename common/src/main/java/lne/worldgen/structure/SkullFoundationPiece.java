@@ -27,12 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/**
- * Blends the terrain around the skull entrance.
- * Columns under the skull are filled down to the ground, the ring around it slopes from the skull's ground level
- * to the sampled terrain height, so the skull neither sits on a block of stone nor in a pit.
- * Every column only reads its own blocks plus the stored terrain grid, so the result doesn't depend on chunk order.
- */
+// Every column only reads its own blocks plus the stored terrain grid, so the result doesn't depend on chunk order.
 public class SkullFoundationPiece extends StructurePiece {
     public static final int GRID_MAX_STEP = 32;
     private static final int EDGE_WINDOW = 24;
@@ -44,7 +39,6 @@ public class SkullFoundationPiece extends StructurePiece {
             "minecraft:structure_void", "minecraft:jigsaw", "minecraft:structure_block");
     private static final Map<StructureTemplate, int[]> FOOTPRINTS = new WeakHashMap<>();
 
-    // Terrain top block heights on a grid, x-major rows of width entries.
     public record Terrain(int[] heights, int minX, int minZ, int step, int width) {
         double at(int x, int z) {
             int depth = this.heights.length / this.width;
@@ -78,8 +72,7 @@ public class SkullFoundationPiece extends StructurePiece {
     private int[] distances;
 
     // The shaft is the stairway's column, it stays open. Without a stairway it can be null.
-    // The bounding box sits flat at the bottom of the world on purpose.
-    // Terrain adaptation buries every non-jigsaw piece box, so a box around the skull would bury the skull and the slope.
+    // The box sits flat at the world bottom on purpose: terrain adaptation buries every non-jigsaw piece box.
     public SkullFoundationPiece(BlockBox skullBox, BlockPos origin, BlockRotation rotation, StructureTemplate template, int groundLevelDelta,
                                 BlockBox shaft, AnchoredJigsawStructure.Foundation foundation, Terrain terrain, int bottomY) {
         super(ModStructureTypes.SKULL_FOUNDATION, 0, new BlockBox(skullBox.getMinX() - foundation.marginMax(), bottomY + 1,
@@ -182,7 +175,6 @@ public class SkullFoundationPiece extends StructurePiece {
         return dx * this.sizeZ + dz;
     }
 
-    // Lowest skull block per template column, as x/y/z triples.
     private static int[] footprintOf(StructureTemplate template) {
         synchronized (FOOTPRINTS) {
             int[] cached = FOOTPRINTS.get(template);
@@ -240,7 +232,6 @@ public class SkullFoundationPiece extends StructurePiece {
         return columns;
     }
 
-    // Horizontal distance of every column to the nearest skull column, capped past the outer margin.
     private int[] distances() {
         if (this.distances != null) {
             return this.distances;
@@ -377,7 +368,7 @@ public class SkullFoundationPiece extends StructurePiece {
         return state.hasBlockEntity() ? Blocks.DIRT.getDefaultState() : state;
     }
 
-    // Clears everything above allowedTop and moves the old surface block down onto it. Returns whether the column had a snow layer.
+    // Returns whether the column had a snow layer.
     private static boolean clearAbove(StructureWorldAccess world, BlockPos.Mutable pos, int x, int z, int allowedTop, int top) {
         BlockState surface = null;
         boolean snow = false;
@@ -402,7 +393,7 @@ public class SkullFoundationPiece extends StructurePiece {
         return snow;
     }
 
-    // Fills the column up to fillTop: surface block on top, a few blocks of subsoil, stone below. Returns whether the old ground had snow on it.
+    // Returns whether the old ground had snow on it.
     private static boolean fill(StructureWorldAccess world, BlockPos.Mutable pos, int x, int z, int fillTop, int limit, boolean exposed) {
         int ground = Integer.MIN_VALUE;
         for (int y = fillTop; y >= limit; y--) {

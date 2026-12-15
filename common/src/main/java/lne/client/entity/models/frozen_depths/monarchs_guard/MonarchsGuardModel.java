@@ -111,7 +111,7 @@ public class MonarchsGuardModel<T extends MonarchsGuardEntity> extends SinglePar
         if (handPart != null) {
             this.applyPartTransform(matrices, handPart);
         } else {
-            // no item part on the right arm, so mirror leftItem's pivot (1, 11, -1)
+            // no item part on the right arm, so mirror leftItem's pivot
             matrices.translate(-0.0625F, 0.6875F, -0.0625F);
         }
     }

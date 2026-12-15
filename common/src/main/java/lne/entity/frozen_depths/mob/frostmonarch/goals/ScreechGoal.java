@@ -140,8 +140,6 @@ public class ScreechGoal extends Goal {
     private static final int ICICLE_DROP_RADIUS = 20;
     private static final int ICICLE_DROP_HEIGHT = 24;
 
-    // Walks each column above the monarch and schedules a tick on the topmost hanging icicle segment,
-    // letting IcicleBlock's own falling logic take it (and everything below it) down.
     private void dropCeilingIcicles() {
         var world = monarch.getWorld();
         BlockPos center = monarch.getBlockPos();
@@ -156,7 +154,7 @@ public class ScreechGoal extends Goal {
                         continue;
                     }
                     if (isHangingIcicle(world.getBlockState(pos.up()))) {
-                        continue; // not the segment attached to the ceiling
+                        continue;
                     }
                     world.scheduleBlockTick(pos.toImmutable(), state.getBlock(), 1);
                 }

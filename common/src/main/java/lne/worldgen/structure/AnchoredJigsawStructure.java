@@ -263,7 +263,6 @@ public class AnchoredJigsawStructure extends Structure {
         int segmentHeight = this.stairway.map(s -> s.element().getBoundingBox(manager, BlockPos.ORIGIN, BlockRotation.NONE).getBlockCountY()).orElse(1);
         if (this.stairway.isPresent()) {
             int span = stairwayTop - 1 - y;
-            // Too shallow for one stair segment, or more segments than allowed: no structure at this spot.
             if (span < segmentHeight || span / segmentHeight > this.maxStairwaySegments) {
                 return Optional.empty();
             }
@@ -302,7 +301,6 @@ public class AnchoredJigsawStructure extends Structure {
         return Optional.empty();
     }
 
-    // Samples the anchor, the four edge centers and the four corners (2 blocks inset) of the surface piece's footprint.
     private OptionalInt checkSurface(StructureTemplateManager manager, TerrainSampler terrain, int x, int z, int anchorHeight,
                                      BlockRotation rotation) {
         SurfaceCheck check = this.surfaceCheck.get();
@@ -334,7 +332,6 @@ public class AnchoredJigsawStructure extends Structure {
         return OptionalInt.of(check.useMedian() ? median : anchorHeight);
     }
 
-    // Footprint of every element in the surface pool around the anchor, as {minX, minZ, maxX, maxZ} offsets.
     private int[] surfaceArea(StructureTemplateManager manager, BlockRotation rotation) {
         int[] cached = this.surfaceAreas.get(rotation.ordinal());
         if (cached != null) {
@@ -411,7 +408,6 @@ public class AnchoredJigsawStructure extends Structure {
         return Optional.of(new StructurePosition(biomeCheckPos, Either.right(pieces)));
     }
 
-    // The surface piece sits on the stairway with its jigsaw right above the last step and blends the terrain around itself.
     private boolean addSurfacePiece(Context context, TerrainSampler terrain, StructurePiecesCollector pieces, BlockPos anchor, BlockRotation rotation,
                                     Integer stairTop, BlockBox shaft) {
         StructureTemplateManager manager = context.structureTemplateManager();
@@ -449,7 +445,6 @@ public class AnchoredJigsawStructure extends Structure {
         return true;
     }
 
-    // Terrain heights (top block) on an even grid over the piece and its blended ring, at most GRID_MAX_STEP blocks apart.
     private static SkullFoundationPiece.Terrain sampleGrid(TerrainSampler terrain, BlockBox box, int margin) {
         int minX = box.getMinX() - margin;
         int minZ = box.getMinZ() - margin;
@@ -488,7 +483,6 @@ public class AnchoredJigsawStructure extends Structure {
         return info;
     }
 
-    // Every pool the structure can reach, with the pools its jigsaws point at. Fallback pools are reachable but get no edge.
     private Map<StructurePool, Set<StructurePool>> poolGraph(Registry<StructurePool> registry, StructureTemplateManager manager) {
         Map<StructurePool, Set<StructurePool>> graph = new IdentityHashMap<>();
         ArrayDeque<StructurePool> queue = new ArrayDeque<>();
@@ -518,7 +512,6 @@ public class AnchoredJigsawStructure extends Structure {
         return graph;
     }
 
-    // Fewest jigsaw steps from one counted room to the next one.
     private static int stepsPerRoom(Map<StructurePool, Set<StructurePool>> graph, Set<StructurePool> counted) {
         int best = Integer.MAX_VALUE;
         for (StructurePool from : counted) {

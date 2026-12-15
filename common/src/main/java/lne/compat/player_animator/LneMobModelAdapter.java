@@ -18,10 +18,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-// The proxies stand in for the independent parts of a player model, while these models nest head and arms
-// under the body. prepare() loads each bone's pose relative to the body's parent into its proxy (mirrored into
-// right-handed player space for right-handed mobs) so playerAnimator blends over it exactly like over a
-// player's vanilla pose, and finish() converts the result back into the bone hierarchy.
+// Proxies stand in for a player model's independent parts, but these models nest head and arms under the body.
+// prepare() loads each bone's pose into its proxy (mirrored for right-handed mobs), finish() converts it back.
 @Environment(EnvType.CLIENT)
 public final class LneMobModelAdapter implements MobModelAdapter {
     private static final ModelTransform HEAD = ModelTransform.pivot(0.0F, 0.0F, 0.0F);

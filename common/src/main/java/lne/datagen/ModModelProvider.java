@@ -173,7 +173,6 @@ public class ModModelProvider extends FabricModelProvider {
         }
     }
 
-    // only glacial weapons are Frozen Depths themed, same as the ModItemTagProvider tags
     private static String weaponTheme(String name) {
         return name.contains("glacial") || name.equals("frozen_bow") ? "frozen_depths" : "generic";
     }

@@ -53,9 +53,8 @@ public final class LneMobAnimationCompat {
         }
     }
 
-    // The library applies the whole-body transform around a player-sized pivot and never mirrors it, while
-    // LneMobModelAdapter mirrors the bones of right-handed mobs. Undo it and apply it again mirrored and
-    // around the model's own hip height so body twist, limbs and head stay in sync.
+    // The library transforms around a player-sized pivot without mirroring, but the adapter mirrors right-handed mobs,
+    // so the transform is undone and applied again mirrored around the model's own hip height.
     public static void replaceBodyTransform(LivingEntity entity, MatrixStack matrices, float tickDelta, double pivot, float offsetScale) {
         AnimationApplier applier = activeApplier(entity);
         if (applier == null) {

@@ -390,8 +390,7 @@ public class MonarchsSoldierEntity extends SkeletonEntity implements ISpellCaste
             this.normalHitAnimTicksRemaining = 15;
             this.aoeSwingAnimationState.stop();
         } else if (this.isBlocking()) {
-            // No dedicated stationary block pose exists - keep the shield-raised walk animation
-            // showing while blocking even if standing still, rather than falling through to idle.
+            // No stationary block pose exists, so blocking keeps the shield-raised walk animation.
             this.blockWalkAnimationState.startIfNotRunning(this.age);
             this.walkAnimationState.stop();
             this.idleAnimationState.stop();

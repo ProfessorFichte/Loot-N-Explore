@@ -64,7 +64,6 @@ public class LootInjectionDefaults {
         var scrolls = scrollLootConfig.injectors;
         var scrolls_regex = scrollLootConfig.regex_injectors;
 
-        // LnE - Generic
         List.of("loot_n_explore:chests/inns/desert",
                 "loot_n_explore:chests/inns/plains",
                 "loot_n_explore:chests/villages/plains/small_inn",
@@ -82,8 +81,6 @@ public class LootInjectionDefaults {
                 .rolls(1)
                 .add(B1)
         ));
-        // LnE - Frozen Depths
-        // Chests
         items.put("loot_n_explore:chests/frozen_depths/outpost/supply",  new LootConfig.Pool()
                 .rolls(0.3)
                 .add(A1).enchant()
@@ -120,8 +117,6 @@ public class LootInjectionDefaults {
                 .add(X3)
                 .add(R2)
         );
-        // Trial Spawners
-        // Vaults
         List.of("loot_n_explore:vaults/frozen_depths/outpost/reward"
                 )
                 .forEach(id -> {
@@ -217,7 +212,6 @@ public class LootInjectionDefaults {
                 .add(X3)
                 .add(R2)
                 .scroll(3));
-        // Entities
         List.of("loot_n_explore:entities/frozen_depths/general_frozen_magician",
                         "loot_n_explore:entities/frozen_depths/general_frozen_ranger",
                         "loot_n_explore:entities/frozen_depths/general_monarchs_guard",
@@ -241,7 +235,6 @@ public class LootInjectionDefaults {
                 .add(W5)
                 .add(A5)
         );
-        /// Minecraft Structures
         List.of("minecraft:chests/abandoned_mineshaft",
                         "minecraft:chests/igloo_chest",
                         "minecraft:chests/shipwreck_supply",
@@ -285,7 +278,6 @@ public class LootInjectionDefaults {
                 });
 
 
-        /// Modded Structures
         items.put("village_taverns:chests/tavern",  new LootConfig.Pool()
                 .rolls(0.5)
                 .add(B0)

@@ -49,7 +49,6 @@ public class TrackingIcicleEntity extends Entity implements Ownable {
 
     private static final int MAX_HOVER_TICKS = 200;
     private static final float HOVER_BACK_OFFSET = 0.4F;
-    // the rendered icicle is 3 blocks long and centered on the entity, so its tip leads the position by 1.5
     private static final double TIP_REACH = 1.5;
     private static final double HIT_MARGIN = 0.4;
 

@@ -110,7 +110,7 @@ public class FrozenRangerModel<T extends FrozenRangerEntity> extends SinglePartE
         if (handPart != null) {
             this.applyPartTransform(matrices, handPart);
         } else {
-            // no item part on the right arm, so mirror leftItem's pivot (2.0, 8, 1)
+            // no item part on the right arm, so mirror leftItem's pivot
             matrices.translate(-0.125F, 0.5F, 0.0625F);
         }
     }

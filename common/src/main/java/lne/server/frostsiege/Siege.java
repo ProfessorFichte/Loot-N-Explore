@@ -248,7 +248,6 @@ final class Siege {
         expectedMobs += general ? 1 : 1 + Math.max(0, lifetime - 1 - firstDelay) / interval;
     }
 
-    // Sometimes an extra portal opens behind a player in the middle of a wave.
     private void openFlankPortal(ServerWorld world) {
         ServerPlayerEntity target = randomParticipant(world, null);
         if (target == null || spotTypes.isEmpty()) {
