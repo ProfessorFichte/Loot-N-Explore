@@ -1,5 +1,11 @@
 package lne.server.frostsiege;
 
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.nbt.NbtList;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.item.ItemStack;
+import java.util.ArrayList;
+import java.util.List;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.datafixer.DataFixTypes;
 import net.minecraft.nbt.NbtCompound;
@@ -19,6 +25,8 @@ public class FrostsiegeState extends PersistentState {
 
     private final Map<UUID, Long> cooldownUntil = new HashMap<>();
     private final Map<UUID, Float> chanceBonus = new HashMap<>();
+    // Rewards for players who were dead at victory, handed out once they respawn
+    private final Map<UUID, List<ItemStack>> pendingRewards = new HashMap<>();
 
     public static FrostsiegeState get(MinecraftServer server) {
         return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE, KEY);
@@ -43,6 +51,25 @@ public class FrostsiegeState extends PersistentState {
         markDirty();
     }
 
+    void queueReward(UUID player, ItemStack stack) {
+        pendingRewards.computeIfAbsent(player, id -> new ArrayList<>()).add(stack);
+        markDirty();
+    }
+
+    void deliverRewards(MinecraftServer server) {
+        boolean delivered = pendingRewards.entrySet().removeIf(entry -> {
+            ServerPlayerEntity player = server.getPlayerManager().getPlayer(entry.getKey());
+            if (player == null || !player.isAlive()) {
+                return false;
+            }
+            entry.getValue().forEach(stack -> player.getInventory().offerOrDrop(stack));
+            return true;
+        });
+        if (delivered) {
+            markDirty();
+        }
+    }
+
     private static FrostsiegeState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
         var state = new FrostsiegeState();
         var cooldowns = nbt.getCompound("cooldowns");
@@ -54,6 +81,16 @@ public class FrostsiegeState extends PersistentState {
         for (var key : bonuses.getKeys()) {
             UUID player = parse(key);
             if (player != null) state.chanceBonus.put(player, bonuses.getFloat(key));
+        }
+        var rewards = nbt.getCompound("pending_rewards");
+        for (var key : rewards.getKeys()) {
+            UUID player = parse(key);
+            if (player == null) continue;
+            var stacks = new ArrayList<ItemStack>();
+            for (var element : rewards.getList(key, NbtElement.COMPOUND_TYPE)) {
+                ItemStack.fromNbt(lookup, element).ifPresent(stacks::add);
+            }
+            if (!stacks.isEmpty()) state.pendingRewards.put(player, stacks);
         }
         return state;
     }
@@ -75,6 +112,13 @@ public class FrostsiegeState extends PersistentState {
         var bonuses = new NbtCompound();
         chanceBonus.forEach((id, bonus) -> bonuses.putFloat(id.toString(), bonus));
         nbt.put("chance_bonus", bonuses);
+        var rewards = new NbtCompound();
+        pendingRewards.forEach((id, stacks) -> {
+            var list = new NbtList();
+            stacks.forEach(stack -> list.add(stack.encode(lookup)));
+            rewards.put(id.toString(), list);
+        });
+        nbt.put("pending_rewards", rewards);
         return nbt;
     }
 }

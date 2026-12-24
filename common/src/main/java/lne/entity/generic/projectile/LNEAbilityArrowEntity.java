@@ -1,5 +1,8 @@
 package lne.entity.generic.projectile;
 
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.item.Items;
 import lne.entity.ModEntities;
 import com.mrpg_lib.util.AllyHelper;
 import net.minecraft.entity.Entity;
@@ -58,6 +61,9 @@ public class LNEAbilityArrowEntity extends ArrowEntity {
         Entity ownerEntity = getOwner();
         if (!(ownerEntity instanceof LivingEntity attacker)) return;
         if (!(hitResult.getEntity() instanceof LivingEntity target)) return;
+        if (getItemStack().isOf(Items.SPECTRAL_ARROW)) {
+            target.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 200), attacker);
+        }
         if (freezeOnHit) {
             WeaponProcs.applyFrozenWeaponHit(attacker, target);
         }

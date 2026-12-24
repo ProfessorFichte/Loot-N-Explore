@@ -356,7 +356,7 @@ final class Siege {
             if (player.isAlive()) {
                 player.getInventory().offerOrDrop(new ItemStack(bag));
             } else {
-                Frostsiege.queueReward(id, new ItemStack(bag));
+                FrostsiegeState.get(world.getServer()).queueReward(id, new ItemStack(bag));
             }
         }
     }
