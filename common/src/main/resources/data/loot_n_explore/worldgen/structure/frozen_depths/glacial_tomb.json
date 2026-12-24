@@ -28,6 +28,12 @@
     "path_budget": 512
   },
   "max_pieces": 160,
+  "avoid_structure_sets": [
+    {
+      "structure_set": "minecraft:villages",
+      "chunk_count": 7
+    }
+  ],
   "attempts": 5,
   "stairway": {
     "element": {

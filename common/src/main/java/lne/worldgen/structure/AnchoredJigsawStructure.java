@@ -9,11 +9,13 @@ import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import lne.LneMod;
 import lne.internal.platform.LNEPlatform;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.structure.PoolStructurePiece;
 import net.minecraft.structure.StructureLiquidSettings;
+import net.minecraft.structure.StructureSet;
 import net.minecraft.structure.StructurePiecesCollector;
 import net.minecraft.structure.StructureTemplate;
 import net.minecraft.structure.StructureTemplateManager;
@@ -32,6 +34,7 @@ import net.minecraft.world.Heightmap;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.source.BiomeCoords;
 import net.minecraft.world.gen.HeightContext;
+import net.minecraft.world.gen.chunk.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.gen.heightprovider.HeightProvider;
 import net.minecraft.world.gen.structure.Structure;
 import net.minecraft.world.gen.structure.StructureType;
@@ -141,6 +144,18 @@ public class AnchoredJigsawStructure extends Structure {
         ).apply(instance, AvoidBiomes::new));
     }
 
+    /**
+     * Datapack field "avoid_structure_sets", default empty.
+     * Entries of structure_set and chunk_count (1 to 16): no start when a random spread set like minecraft:villages
+     * has a start chunk within chunk_count chunks.
+     */
+    public record AvoidStructureSet(RegistryKey<StructureSet> structureSet, int chunkCount) {
+        public static final Codec<AvoidStructureSet> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                RegistryKey.createCodec(RegistryKeys.STRUCTURE_SET).fieldOf("structure_set").forGetter(AvoidStructureSet::structureSet),
+                ranged("chunk_count", 1, 16).fieldOf("chunk_count").forGetter(AvoidStructureSet::chunkCount)
+        ).apply(instance, AvoidStructureSet::new));
+    }
+
     public static final MapCodec<AnchoredJigsawStructure> CODEC = RecordCodecBuilder.<AnchoredJigsawStructure>mapCodec(instance ->
             instance.group(
                     configCodecBuilder(instance),
@@ -157,7 +172,8 @@ public class AnchoredJigsawStructure extends Structure {
                     SurfacePiece.CODEC.optionalFieldOf("surface_piece").forGetter(s -> s.surfacePiece),
                     AvoidBiomes.CODEC.optionalFieldOf("avoid_biomes").forGetter(s -> s.avoidBiomes),
                     SurfaceCheck.CODEC.optionalFieldOf("surface_check").forGetter(s -> s.surfaceCheck),
-                    ranged("max_pieces", 16, 512).optionalFieldOf("max_pieces", 160).forGetter(s -> s.maxPieces)
+                    ranged("max_pieces", 16, 512).optionalFieldOf("max_pieces", 160).forGetter(s -> s.maxPieces),
+                    AvoidStructureSet.CODEC.listOf().optionalFieldOf("avoid_structure_sets", List.of()).forGetter(s -> s.avoidStructureSets)
             ).apply(instance, AnchoredJigsawStructure::new)
     ).validate(AnchoredJigsawStructure::validate);
 
@@ -178,6 +194,7 @@ public class AnchoredJigsawStructure extends Structure {
     private final Optional<AvoidBiomes> avoidBiomes;
     private final Optional<SurfaceCheck> surfaceCheck;
     private final int maxPieces;
+    private final List<AvoidStructureSet> avoidStructureSets;
     private final AtomicReferenceArray<int[]> surfaceAreas = new AtomicReferenceArray<>(BlockRotation.values().length);
     private volatile PoolInfo poolInfo;
 
@@ -196,7 +213,8 @@ public class AnchoredJigsawStructure extends Structure {
             Optional<SurfacePiece> surfacePiece,
             Optional<AvoidBiomes> avoidBiomes,
             Optional<SurfaceCheck> surfaceCheck,
-            int maxPieces
+            int maxPieces,
+            List<AvoidStructureSet> avoidStructureSets
     ) {
         super(config);
         this.startPool = startPool;
@@ -213,6 +231,7 @@ public class AnchoredJigsawStructure extends Structure {
         this.avoidBiomes = avoidBiomes;
         this.surfaceCheck = surfaceCheck;
         this.maxPieces = maxPieces;
+        this.avoidStructureSets = avoidStructureSets;
     }
 
     private static DataResult<AnchoredJigsawStructure> validate(AnchoredJigsawStructure structure) {
@@ -229,6 +248,9 @@ public class AnchoredJigsawStructure extends Structure {
     @Override
     public Optional<StructurePosition> getStructurePosition(Context context) {
         ChunkPos chunkPos = context.chunkPos();
+        if (this.avoidStructureSets.stream().anyMatch(avoid -> isNearStructureSet(context, avoid))) {
+            return Optional.empty();
+        }
         int x = chunkPos.getStartX();
         int z = chunkPos.getStartZ();
         int y = this.startHeight.get(context.random(), new HeightContext(context.chunkGenerator(), context.world()));
@@ -572,6 +594,25 @@ public class AnchoredJigsawStructure extends Structure {
                     if (biome.isIn(avoid.biomes())) {
                         return true;
                     }
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean isNearStructureSet(Context context, AvoidStructureSet avoid) {
+        Optional<StructureSet> set = context.dynamicRegistryManager().get(RegistryKeys.STRUCTURE_SET).getOrEmpty(avoid.structureSet());
+        if (set.isEmpty() || !(set.get().placement() instanceof RandomSpreadStructurePlacement placement)) {
+            return false;
+        }
+        ChunkPos center = context.chunkPos();
+        int spacing = placement.getSpacing();
+        int radius = avoid.chunkCount();
+        for (int regionX = Math.floorDiv(center.x - radius, spacing); regionX <= Math.floorDiv(center.x + radius, spacing); regionX++) {
+            for (int regionZ = Math.floorDiv(center.z - radius, spacing); regionZ <= Math.floorDiv(center.z + radius, spacing); regionZ++) {
+                ChunkPos start = placement.getStartChunk(context.seed(), regionX * spacing, regionZ * spacing);
+                if (Math.abs(start.x - center.x) <= radius && Math.abs(start.z - center.z) <= radius) {
+                    return true;
                 }
             }
         }

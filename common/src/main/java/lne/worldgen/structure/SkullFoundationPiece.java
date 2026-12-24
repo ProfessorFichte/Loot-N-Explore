@@ -294,6 +294,10 @@ public class SkullFoundationPiece extends StructurePiece {
             generateLegacy(world, pos, distance, minX, maxX, minZ, maxZ);
             return;
         }
+        int terrainMin = Integer.MAX_VALUE;
+        for (int height : this.terrain.heights()) {
+            terrainMin = Math.min(terrainMin, height);
+        }
         int bottom = world.getBottomY();
         int worldTop = world.getTopY() - 1;
         for (int x = minX; x <= maxX; x++) {
@@ -311,7 +315,7 @@ public class SkullFoundationPiece extends StructurePiece {
                     clearAbove(world, pos, x, z, this.groundY, clearTop);
                     if (!inShaft(x, z)) {
                         int fillTop = this.footprint[index] <= this.groundY - this.skullMinY ? this.skullMinY + this.footprint[index] - 1 : this.groundY;
-                        fill(world, pos, x, z, fillTop, Math.max(bottom, fillTop - this.maxFill), false);
+                        fill(world, pos, x, z, fillTop, Math.max(bottom, Math.min(fillTop, terrainMin) - this.maxFill), false);
                     }
                     continue;
                 }
@@ -320,16 +324,15 @@ public class SkullFoundationPiece extends StructurePiece {
                 if (d >= reach) {
                     continue;
                 }
-                // Towards its outer edge the ring follows this column's real ground, so it meets the untouched terrain without a step.
-                // Closer to the skull the smooth grid height wins and small dips get filled.
-                int actual = groundHeight(world, pos, x, z, clearTop, MathHelper.floor(terrainY) - EDGE_WINDOW - 1);
-                double t = d / (double) reach;
+                // The outer edge follows this column's real ground, closer in the smooth grid height wins.
+                int actual = groundHeight(world, pos, x, z, clearTop, Math.min(MathHelper.floor(terrainY), terrainMin) - this.maxFill);
+                double w = reach > 1 ? Math.min(1.0, d / (double) (reach - 1)) : 1.0;
                 double end = actual == Integer.MIN_VALUE ? terrainY
-                        : terrainY + t * t * t * MathHelper.clamp(actual - terrainY, -EDGE_WINDOW, EDGE_WINDOW);
+                        : terrainY + w * w * w * (actual - terrainY);
                 int target = target(x, z, d, reach, end - this.groundY);
                 boolean snow = clearAbove(world, pos, x, z, target, clearTop);
                 if (!inShaft(x, z)) {
-                    snow |= fill(world, pos, x, z, target, Math.max(bottom, target - this.maxFill), true);
+                    snow |= fill(world, pos, x, z, target, Math.max(bottom, Math.min(target, terrainMin) - this.maxFill), true);
                 }
                 if (snow && world.getBlockState(pos.set(x, target + 1, z)).isAir() && Blocks.SNOW.getDefaultState().canPlaceAt(world, pos)) {
                     world.setBlockState(pos, Blocks.SNOW.getDefaultState(), Block.NOTIFY_LISTENERS);
