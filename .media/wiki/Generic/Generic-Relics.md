@@ -30,7 +30,7 @@ Powerful Relics are scattered around the world to reward your exploration!
 * **Bonuses** work in the relic slot and in either hand.
 * **Passive abilities** (marked *Passive* in the tooltip) only work in the relic slot, or in the off hand if there is no relic slot. The tooltip says which one applies to you.
 * **Active abilities** (marked *Active*) are used with right click while you hold the Relic in your **main hand**. The active Relics are Corrupted Ender Pearl, Ender Dragon Scales, Wither Spine, Elder Guardian Eye and Frozen Soul.
-* With Spell Engine, all Relics use Spell Engine spells instead, so Spell Engine decides how they are cast and shown.
+* With Spell Engine, all Relics use Spell Engine spells instead, so Spell Engine decides how they are cast and shown. Details: [Spell Engine Compat](Spell-Engine-Compat).
 
 ---
 
@@ -95,6 +95,7 @@ Powerful Relics are scattered around the world to reward your exploration!
   * Damage taken and healing taken need **Spell Engine**.
   * Ranged bonuses need **Ranged Weapon API**.
   * Critical chance and critical damage need **Critical Strike**.
+* With Iron's Spells 'n Spellbooks, Relic attributes map to Iron's spell schools (Frost to Ice, Arcane to Evocation, Soul to Blood, Water to Nature), see [Iron's Spells 'n Spellbooks](Irons-Spells-Compat).
 
 ---
 

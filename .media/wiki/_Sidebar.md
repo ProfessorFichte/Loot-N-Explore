@@ -13,4 +13,8 @@
   * [Summoning the Frost Monarch](Frozen-Depths-Monsters#how-to-summon-the-frost-monarch)
 * [Story and Lore](Frozen-Depths-Story)
 
+**[🧊 Iron's Spells 'n Spellbooks](Irons-Spells-Compat)**
+
+**[🪄 Spell Engine](Spell-Engine-Compat)**
+
 **[⚙️ Configuration](Configuration)**

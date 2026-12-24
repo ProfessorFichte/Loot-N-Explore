@@ -3,6 +3,32 @@
 All notable changes to Loot & Explore are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.4+1.21.1]
+
+### Added
+
+- Iron's Spells 'n Spellbooks support on NeoForge (only when Iron's is installed and Spell Engine abilities are off): Iron's scrolls, inks, essences and mana potions in bookshelves, vaults, trial spawners, Frostsiege Loot Bags (T3/T4) and drops of the General mobs and the Frost Monarch
+- Innkeeper drinks and food get Iron's effects, e.g. Orange Juice gives Casting Speed and Merlin's Flask gives Spell Power, Casting Speed and +100 Max Mana. Scarlet Essence has its own lore text
+- Monarch's Frost Staff: +20 % Ice Spell Power and +35 % Mana Regeneration with Iron's. Its own L&E ability is only active when neither Spell Engine nor Iron's is active
+- Two Iron's spells up to level 10: Icicle Barrage (Uncommon) and Frost Spikes (Rare, a growing X of ice spikes; from the Frost Monarch and Castle/Tomb vaults)
+- Frost damage scales with Ice Spell Power and Spell Power; Relic attributes map to Iron's schools (Frost → Ice, Arcane → Evocation, Soul → Blood, Water → Nature)
+- Frozen Magician, General Frozen Magician and Frost Monarch get Ice Spell Power 1.0 / 1.2 / 1.3 in `entity_attributes_v1.json` (only used with Iron's)
+- With Iron's, Frozen Magicians cast Cone of Cold and Ice Block, General Frozen Magicians also Ice Spikes and Ice Tomb (below half health), and the Frost Monarch casts Cone of Cold and Icicle Barrage. Their spells never hit allied L&E mobs. Levels and cooldowns in `irons_v1.json` -> `mob_spells`; `disable_mob_spell_casting` turns them off
+- New configs: `irons_loot_v1.json`, `irons_v1.json` and `disable_irons_content` in `tweaks.json`
+
+### Changed
+
+- Requires More RPG Library 2.9.0
+
+### Fixed
+
+- Killing the Frost Monarch now counts as a kill, so the advancement 'The King Cursed by Winter', kill statistics and on-kill relics work
+- A Frost Monarch summoned with the Monarch's Crown now uses the attribute config and scales with the difficulty like every other one
+- Tidal Ward (Poseidon's Amphora) no longer stores damage you would not have taken anyway, e.g. lava counted every tick or fire damage with Fire Resistance
+- Spectral arrows shot from Loot & Explore bows and crossbows make the target glow again
+- Frostsiege rewards for players who were dead at victory are now saved with the world and no longer get lost on a restart
+- Glacial Tombs no longer generate within 7 chunks of a village, so village paths no longer float over the cleared ground (new datapack field `avoid_structure_sets`)
+
 ## [1.1.3+1.21.1]
 
 ### Fixed

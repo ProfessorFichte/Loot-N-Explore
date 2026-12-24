@@ -10,6 +10,8 @@ A Glacial Relic and weapon theme with cold abilities that freeze your foes and o
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/frozen_depths/glacial_item_theme.png" alt="Glacial weapons and Frost Relics">
 </div>
 
+* With Iron's Spells 'n Spellbooks, the Monarch's Frost Staff gets +20 % Ice Spell Power and +35 % Mana Regeneration, and its own ability is off. See [Iron's Spells 'n Spellbooks](Irons-Spells-Compat).
+
 ---
 
 ## Relics

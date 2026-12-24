@@ -25,6 +25,7 @@ Switches to turn whole features off.
 | `disable_weapon_abilities` | Boss weapons have no abilities |
 | `disable_spell_engine_abilities` | Relics and weapons use the Loot & Explore abilities even with Spell Engine installed, and mobs don't cast spells |
 | `disable_mob_spell_casting` | Frozen Depths mobs don't cast Spell Engine spells |
+| `disable_irons_content` | No Iron's Spells 'n Spellbooks content (NeoForge), even when Iron's is installed |
 | `disable_mob_better_combat` | Frozen Depths mobs don't use Better Combat attacks |
 | `disable_mob_combat_roll` | Frozen Depths mobs don't roll |
 | `disable_custom_mod_music` | No Inn, structure or boss music |
@@ -80,10 +81,26 @@ Switches to turn whole features off.
 ---
 
 ## Extra Loot (Spell Engine)
+Details: [Spell Engine Compat](Spell-Engine-Compat).
 
 ### `loot_equipment_v1.json` / `loot_scrolls.json`
 * Add items to Loot & Explore loot tables: RPG Series gear, food and drinks in `loot_equipment_v1.json`, spell scrolls in `loot_scrolls.json`.
 * Every injector is a loot table with `rolls`, `bonus_rolls` and `entries`. An entry can be an item id or an item tag (starting with `#`).
+
+---
+
+## 🧊 Iron's Spells 'n Spellbooks (NeoForge)
+What these files change is explained on the [Iron's Spells 'n Spellbooks](Irons-Spells-Compat) page.
+
+### `irons_loot_v1.json`
+* Iron's scrolls, inks, essences and mana potions for bookshelves, vaults and trial spawners. Each entry is a loot table id with `rolls` (expected picks), `replace` (bookshelves: chance to swap the normal result) and `picks` (weighted loot tables).
+* Only used when Iron's is installed and `disable_irons_content` is off.
+* Missing default entries are added on start; set `rolls` to 0 to disable one.
+
+### `irons_v1.json`
+* `frost_staff_ice_spell_power`: the Ice Spell Power the Monarch's Frost Staff adds (`0.2` is 20%).
+* `frost_staff_mana_regen`: the Mana Regeneration the Monarch's Frost Staff adds (`0.35` is 35%).
+* `mob_spells`: per mob ID (e.g. `loot_n_explore:frozen_magician`), then per Iron's spell ID (e.g. `irons_spellbooks:cone_of_cold`) with `enabled` (`true`/`false`), `min_level` and `max_level` (spell level range) and `cooldown_ticks` (ticks between casts). Missing entries are added on start. Turn all mob spell casting off with `disable_mob_spell_casting` in `tweaks.json`.
 
 ---
 
@@ -115,6 +132,7 @@ Switches to turn whole features off.
 The tomb is in `data/loot_n_explore/worldgen/structure/frozen_depths/glacial_tomb.json`, and a datapack can override that file. The fields you'll most likely change:
 * `guaranteed_room.rooms_before`: how many rooms you pass before the boss room. Default `10`, from `0` to `14`.
 * `guaranteed_room.branch_depth`: how far side branches grow off the way to the boss room. Default `4`, from `0` to `12`.
+* `avoid_structure_sets`: list of `{ "structure_set": "<id>", "chunk_count": 1 to 16 }`, no tomb starts that close to a start chunk of that set. Default empty, the tomb uses `minecraft:villages` with `7`.
 * `max_pieces`: the most pieces one tomb can have. Default `160`, from `16` to `512`.
 * `surface_piece.foundation.slope` and `margin_max`: how the ground around the skull gets reshaped. `slope` is the ring width per block of height difference (default `1.5`, from `0.5` to `3.0`), `margin_max` the widest ring (default `20`, up to `32`).
 * `surface_check.max_anchor_deviation`: how far the middle sample can sit from the median before the spot gets no tomb. Default `16`, from `1` to `32`.

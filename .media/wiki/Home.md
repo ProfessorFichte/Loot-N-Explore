@@ -28,6 +28,9 @@ Find new structures, fight challenging monsters and bring home loot you won't ge
 ### [Chapter 1: Frozen Depths](Frozen-Depths)
 * The first chapter: frozen structures, items, monsters and the story behind them.
 
+### [Iron's Spells 'n Spellbooks](Irons-Spells-Compat)
+* Loot, drink effects, the Frost Staff, two Frost spells and the Frozen Magicians' spells when Iron's is installed (NeoForge).
+
 ### [Configuration](Configuration)
 * Every config file and what its options do.
 
@@ -46,7 +49,7 @@ Find new structures, fight challenging monsters and bring home loot you won't ge
 
 | Mod | Compatibility Info |
 | --- | --- |
-| **Spell Engine** | Relics and weapons get Spell Engine spells and weapon skills |
+| **[Spell Engine](Spell-Engine-Compat)** | Relics and weapons get Spell Engine spells and weapon skills |
 | **Trinkets** | Relic slot on Fabric |
 | **Curios API** | Relic slot on NeoForge |
 | **Better Combat** | Frozen Depths mobs use Better Combat attacks |
@@ -55,6 +58,7 @@ Find new structures, fight challenging monsters and bring home loot you won't ge
 | **Critical Strike** | More food and drinks in the loot chests |
 | **LNE Archers** | Brings its own bows and crossbows for the boss weapon sets |
 | **LNE Paladins** | Brings its own maces and shields for the boss weapon sets |
+| **[Iron's Spells 'n Spellbooks](Irons-Spells-Compat)** | NeoForge only: Iron's scrolls and potions, drink effects, Frost Staff boost, two Frost spells |
 
 </details>
 

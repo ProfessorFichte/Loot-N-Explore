@@ -77,7 +77,7 @@ Beat a vanilla boss, take its Relic and forge a powerful weapon!
 | Wither | **Withering Aura:** an aura around your target that deals magic damage and inflicts Wither | **Blight Burst:** a withering explosion at your target that deals magic damage and stacks Wither | **Skull Guard:** wither skulls circle around you and explode on enemies |
 | Elder Guardian | **Tidal Downpour:** a rain storm around your target that keeps dealing magic damage | **Bubble Barrage:** bubbles burst one after another around your target, dealing magic damage and slowing enemies | **Maelstrom:** a whirlpool around you that pushes enemies away and deals magic damage |
 
-* With **Spell Engine** installed, the weapons use Spell Engine spells and weapon skills instead.
+* With **Spell Engine** installed, the weapons use Spell Engine spells and weapon skills instead. Details: [Spell Engine Compat](Spell-Engine-Compat).
 
 ---
 

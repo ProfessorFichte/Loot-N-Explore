@@ -44,7 +44,7 @@ Brush the dust off these bookshelves to find powerful loot!
 | Inn | Books, paper, book and quill, enchanted books, an explorer map to a Pillager Outpost |
 
 * Plain books drop from every Suspicious Bookshelf.
-* Spell scrolls only drop with Spell Engine installed.
+* Spell Engine scrolls only drop with Spell Engine installed. With Iron's Spells 'n Spellbooks, Iron's scrolls, inks and essences can replace the loot here, see [Iron's Spells 'n Spellbooks](Irons-Spells-Compat). Details: [Spell Engine Compat](Spell-Engine-Compat).
 
 ---
 

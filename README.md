@@ -26,6 +26,7 @@
 <thead><tr><th>Mod</th><th>Compatibility Info</th><th>Download</th></tr></thead>
 <tbody>
 <tr><td><b>Spell Engine</b></td><td>Relics and weapons get Spell Engine spells and weapon skills</td><td><a href="https://www.curseforge.com/minecraft/mc-mods/spell-engine"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/spell-engine"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
+<tr><td><b>Iron's Spells 'n Spellbooks</b></td><td>NeoForge only: Iron's scrolls and items in the loot, Iron's effects on drinks, two new Ice spells and Frozen Depths casters use Iron's spells (Spell Engine takes priority)</td><td><a href="https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/irons-spells-n-spellbooks"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
 <tr><td><b>Trinkets</b></td><td>Relic slot on Fabric</td><td><a href="https://www.curseforge.com/minecraft/mc-mods/trinkets"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/trinkets"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
 <tr><td><b>Curios API</b></td><td>Relic slot on NeoForge</td><td><a href="https://www.curseforge.com/minecraft/mc-mods/curios"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/curios"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
 <tr><td><b>Better Combat</b></td><td>Frozen Depths mobs use Better Combat attacks</td><td><a href="https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/better-combat"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
@@ -59,7 +60,7 @@
 
 ### Suspicious Bookshelves
 * Suspicious Bookshelves are injected into Minecraft's structures, such as the Woodland Mansion and the Stronghold library.
-* Brush the dust off these bookshelves to receive powerful loot, like enchanted books and spell scrolls (if Spell Engine content mods are installed).
+* Brush the dust off these bookshelves to receive powerful loot, like enchanted books and spell scrolls (with Spell Engine) or Iron's scrolls (with Iron's Spells 'n Spellbooks).
 
 <div align="center" style="text-align:center">
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/generic/sus_bookshelf_showcase.png" alt="Suspicious Bookshelves in a library">
@@ -155,6 +156,8 @@
 <tr><td>Relics</td><td><code>config/loot_n_explore/relics_v2.json</code></td></tr>
 <tr><td>Relic abilities</td><td><code>config/loot_n_explore/relic_abilities_v2.json</code></td></tr>
 <tr><td>Relic loot</td><td><code>config/loot_n_explore/relic_loot_v1.json</code></td></tr>
+<tr><td>Iron's Spells loot (NeoForge)</td><td><code>config/loot_n_explore/irons_loot_v1.json</code></td></tr>
+<tr><td>Iron's Frost Staff &amp; mob spells (NeoForge)</td><td><code>config/loot_n_explore/irons_v1.json</code></td></tr>
 <tr><td>Weapon abilities</td><td><code>config/loot_n_explore/weapon_abilities_v2.json</code></td></tr>
 <tr><td>Weapon bonuses</td><td><code>config/loot_n_explore/equipment_v1.json</code></td></tr>
 <tr><td>Equipment loot</td><td><code>config/loot_n_explore/loot_equipment_v1.json</code></td></tr>
@@ -166,7 +169,7 @@
 <tr><td>Eternal Frostsiege</td><td><code>config/loot_n_explore/frozen_depths/frostsiege.json</code></td></tr>
 </tbody></table>
 
-The Glacial Tomb can be tuned with a datapack: how many rooms lie in front of the boss room (`guaranteed_room`, 0 to 19, default 10), how long the stairway may get (`max_stairway_segments`, default 30) and how often a layout gets rebuilt (`attempts`, 1 to 8). The tomb can't grow further than 116 blocks from its entrance, so it usually reaches 4 to 5 rooms in a row. Details are in the wiki.
+The Glacial Tomb can be tuned with a datapack: how many rooms lie in front of the boss room (`guaranteed_room.rooms_before`, 0 to 14, default 10), how long the stairway may get (`max_stairway_segments`, default 30) and how often a layout gets rebuilt (`attempts`, 1 to 8). The tomb can't grow further than 116 blocks from its entrance, so it usually reaches 4 to 5 rooms in a row. Details are in the wiki.
 
 </details>
 

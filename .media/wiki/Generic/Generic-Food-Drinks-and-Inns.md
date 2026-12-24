@@ -26,7 +26,7 @@ Take a rest, grab a drink and prepare for adventure at an Inn!
 
 ## Food & Drinks
 * Food and drinks buff you for a few minutes.
-* Buy them from the Innkeeper or find them in Frozen Depths chests. With Spell Engine installed, Inn chests have them too.
+* Buy them from the Innkeeper or find them in Frozen Depths chests. With Spell Engine installed, Inn chests have them too. Details: [Spell Engine Compat](Spell-Engine-Compat).
 * They come in 4 tiers. A higher tier lasts longer and gives more.
 * Beer-like drinks leave an **Empty Beer Mug** behind. Place it as decoration or sell it to the Innkeeper.
 * Bowls of food leave a bowl, all other drinks a glass bottle.
@@ -56,6 +56,7 @@ Take a rest, grab a drink and prepare for adventure at an Inn!
 
 ### 🧩 With Compatibility Mods
 * More food and drinks show up when these mods are installed. They are in the Innkeeper trades and loot chests like the others.
+* With Iron's Spells 'n Spellbooks, many of these drinks get Iron's effects instead of the Spell Power ones, see [Iron's Spells 'n Spellbooks](Irons-Spells-Compat).
 
 <details>
 <summary><b>Show all compatibility food &amp; drinks</b></summary>

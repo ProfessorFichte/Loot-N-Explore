@@ -20,6 +20,8 @@ Meet the monsters cursed by the cold!
 
 Only when the mod is installed; each one can be turned off in the tweaks config. A spell is only used when the mod it comes from is installed.
 
+With Iron's Spells 'n Spellbooks, the Frozen Magicians and the Frost Monarch cast Iron's spells instead, see [Iron's Spells 'n Spellbooks](Irons-Spells-Compat).
+
 <div align="center" style="text-align:center">
 <img src="https://raw.githubusercontent.com/ProfessorFichte/Loot-N-Explore/1.21.1/.media/images/frozen_depths/frozen_depths_monster.png" alt="The frozen army">
 </div>
@@ -120,5 +122,5 @@ Only when the mod is installed; each one can be turned off in the tweaks config.
 ## ⚙️ Configuration
 * `frozen_depths/entity_attributes_v1.json`: the stats of every monster, General and the Frost Monarch.
 * `frozen_depths/frostsiege.json`: turn the Eternal Frostsiege off or change how often it starts, its waves, portals and monsters.
-* `tweaks.json`: turn off Spell Engine spells, Better Combat attacks or Combat Roll dodges for the monsters.
+* `tweaks.json`: turn off Spell Engine spells, Better Combat attacks or Combat Roll dodges for the monsters. Details: [Spell Engine Compat](Spell-Engine-Compat).
 * Details for every option: [Configuration](Configuration).
