@@ -34,7 +34,7 @@ public class StaffItem extends Item {
     }
 
     private static boolean abilityActive() {
-        return TweaksConfig.weaponAbilities() && !hasSpellEngineSpell() && WeaponAbilities.config.value.monarchs_frost_staff.enabled;
+        return TweaksConfig.weaponAbilities() && !hasSpellEngineSpell() && !TweaksConfig.ironsContent() && WeaponAbilities.config.value.monarchs_frost_staff.enabled;
     }
 
     @Override

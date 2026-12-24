@@ -61,7 +61,9 @@ public class CompatItems {
         public int getQuality() { return quality; }
 
         public boolean shouldRegister() {
-            if ("mrpg_lib".equals(requiredMod) && !LNEPlatform.isModLoaded("spell_power")) return false;
+            if ("spell_power".equals(requiredMod) || "mrpg_lib".equals(requiredMod)) {
+                return LNEPlatform.isModLoaded("spell_power") || LNEPlatform.isModLoaded("irons_spellbooks");
+            }
             return LNEPlatform.isModLoaded(requiredMod);
         }
 

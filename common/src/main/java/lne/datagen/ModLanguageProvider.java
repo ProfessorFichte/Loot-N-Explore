@@ -92,6 +92,18 @@ public class ModLanguageProvider extends FabricLanguageProvider {
             }
         }
 
+        builder.add("spell.loot_n_explore.icicle_barrage", "Icicle Barrage");
+        builder.add("spell.loot_n_explore.icicle_barrage.guide", "Summon a ring of icicles that hover around you and launch one after another at nearby enemies.");
+        builder.add("spell.loot_n_explore.frost_spikes", "Frost Spikes");
+        builder.add("spell.loot_n_explore.frost_spikes.guide", "Raise an ever-growing X of jagged ice around you, freezing everything it impales.");
+
+        Irons_Effects.getLore().forEach((entry, text) -> builder.add("item.loot_n_explore." + entry.id.getPath() + ".lore", text));
+        for (var entry : Irons_Effects.getEntries()) {
+            String translationKey = "effect." + entry.id.getNamespace() + "." + entry.id.getPath();
+            builder.add(translationKey, entry.title);
+            builder.add(translationKey + ".description", entry.description);
+        }
+
         for (var entry : Witcher_Effects.getEntries()) {
             String translationKey = "effect." + entry.id.getNamespace() + "." + entry.id.getPath();
             builder.add(translationKey, entry.title);

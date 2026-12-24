@@ -1,5 +1,6 @@
 package lne.entity.frozen_depths.mob.frostmonarch;
 
+import lne.internal.ability.RelicTriggers;
 import net.minecraft.loot.LootTable;
 import net.minecraft.registry.RegistryKey;
 import lne.util.LneLootTables;
@@ -29,7 +30,9 @@ import lne.blocks.FrozenDepthsBlocks;
 import lne.config.TweaksConfig;
 import lne.entity.frozen_depths.goal.CastingBodyLock;
 import lne.entity.frozen_depths.goal.MobCompatGoals;
-import lne.entity.frozen_depths.goal.MobFacing;
+import com.mrpg_lib.entity.goal.MobFacing;
+import com.mrpg_lib.compat.irons.MobIronsSpells;
+import lne.entity.frozen_depths.goal.IronsSpellIds;
 import lne.entity.frozen_depths.goal.MobSpellGoals;
 import lne.entity.frozen_depths.goal.ToggleableMeleeGoal;
 import net.minecraft.entity.ai.goal.*;
@@ -285,6 +288,18 @@ public class FrostMonarchEntity extends SkeletonEntity implements ISpellCasterEn
                         this.startAbilityPause();
                     })));
         }
+        MobIronsSpells.add(this.goalSelector, 5, this,
+                List.of(new MobIronsSpells.Spec(IronsSpellIds.CONE_OF_COLD, 0.0, 7.0, 50)),
+                MobIronsSpells.Options.of(this::canCastIronsSpell)
+                        .customCasting(FrostMonarchAnimationTimes.SUMMON_RELEASE_TICK, ironsCastAnimation(FrostMonarchAnimationTimes.Cast.SUMMON, true))
+                        .onFinish(this::startAbilityPause),
+                this::ironsCastAborted);
+        MobIronsSpells.add(this.goalSelector, 5, this,
+                List.of(new MobIronsSpells.Spec(IronsSpellIds.ICICLE_BARRAGE, 9.0, 24.0, 0)),
+                MobIronsSpells.Options.of(this::canCastIronsSpell)
+                        .customCasting(FrostMonarchAnimationTimes.GROUND_ICICLE_RELEASE_TICK, ironsCastAnimation(FrostMonarchAnimationTimes.Cast.QUICK, false))
+                        .onFinish(this::startAbilityPause),
+                this::ironsCastAborted);
         this.goalSelector.add(6, new BasicIcicleGoal(this));
 
         Goal betterCombat = MobCompatGoals.betterCombat(this, 1.2, () -> usesBetterCombat() && !isBusy());
@@ -339,6 +354,38 @@ public class FrostMonarchEntity extends SkeletonEntity implements ISpellCasterEn
                 && (this.isTargetOutOfReach() || this.horizontalDistanceTo(target) > CLOSE_RANGE)
                 && !BasicIcicleGoal.coreAbilityReady(this, target)
                 && this.getVisibilityCache().canSee(target);
+    }
+
+    private boolean canCastIronsSpell() {
+        LivingEntity target = this.getTarget();
+        return target != null && target.isAlive() && !isPerformingAbility()
+                && tuning().getBoolean(FrozenDepthsTuning.SPELL_CASTING_ENABLED, true)
+                && !BasicIcicleGoal.coreAbilityReady(this, target)
+                && this.getVisibilityCache().canSee(target);
+    }
+
+    private boolean ironsCastAborted() {
+        return this.isFakeDeath() || this.getInvulnerableTimer() > 0;
+    }
+
+    private MobSpellGoals.CastAnimation ironsCastAnimation(FrostMonarchAnimationTimes.Cast cast, boolean channel) {
+        return new MobSpellGoals.CastAnimation() {
+            @Override
+            public void start(int castTicks) {
+                setCasting(true);
+                playCastAnimation(cast);
+                if (channel) {
+                    setChanneling(true);
+                    playCastFx();
+                }
+            }
+
+            @Override
+            public void stop() {
+                setCasting(false);
+                setChanneling(false);
+            }
+        };
     }
 
     @Override
@@ -845,6 +892,7 @@ public class FrostMonarchEntity extends SkeletonEntity implements ISpellCasterEn
 
         this.setFakeDeath(true);
         this.setChanneling(false);
+        MobIronsSpells.cancel(this);
         OwnedSummons.dismiss(this);
         this.fakeDeathTimer = DEATH_ANIMATION_DURATION;
 
@@ -947,6 +995,11 @@ public class FrostMonarchEntity extends SkeletonEntity implements ISpellCasterEn
                         this.dropLootManually(serverWorld, deathSource);
 
                         this.dropExperience(serverWorld, deathSource.getAttacker());
+                        if (deathSource.getAttacker() instanceof ServerPlayerEntity killer) {
+                            killer.updateKilledAdvancementCriterion(this, this.scoreAmount, deathSource);
+                            killer.onKilledOther(serverWorld, this);
+                        }
+                        RelicTriggers.onDeath(this, deathSource);
                         MrpgFx.play(serverWorld, LNEFx.MONARCH_DEATH_BURST, FxParams.at(this.getPos().add(0, 1.2, 0)));
                     }
                     this.setNoGravity(false);
@@ -1066,6 +1119,12 @@ public class FrostMonarchEntity extends SkeletonEntity implements ISpellCasterEn
         } else {
             state.stop();
         }
+    }
+
+    public void summon(ServerWorld world) {
+        this.initialize(world, world.getLocalDifficulty(this.getBlockPos()), SpawnReason.TRIGGERED, null);
+        this.setHasSpawned(false);
+        this.onSummoned();
     }
 
     public void onSummoned() {

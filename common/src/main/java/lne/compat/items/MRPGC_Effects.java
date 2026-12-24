@@ -6,9 +6,7 @@ import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectCategory;
-import com.mrpg_lib.compat.spell_power.MoreSpellSchools;
 import com.mrpg_lib.entity.attribute.MRPGCEntityAttributes;
-import net.spell_power.api.SpellSchools;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,30 +53,21 @@ public class MRPGC_Effects {
             "Svablod's Brew", "Increases Rage, Attack Damage and Attack Speed.",
             new SpecialStatusEffect(StatusEffectCategory.BENEFICIAL, 0x00ffff));
 
-    public static void register() {
-        WATERMELON_DRINK.applyAttributes(
-                modifier(MoreSpellSchools.WATER.attributeEntry, effectsConfig.value.drinks_damage_t1_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-        BLUE_BERRY_PUNCH.applyAttributes(
-                modifier(MoreSpellSchools.AIR.attributeEntry, effectsConfig.value.drinks_damage_t1_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-        GREEN_CHILLI.applyAttributes(
-                modifier(MoreSpellSchools.EARTH.attributeEntry, effectsConfig.value.drinks_damage_t1_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+    public static void applyBaseAttributes() {
         HONEY_MET.applyAttributes(
                 modifier(MRPGCEntityAttributes.RAGE_MODIFIER, effectsConfig.value.drinks_crit_damage_t1_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         CACTUS_JUICE.applyAttributes(
                 modifier(MRPGCEntityAttributes.DAMAGE_REFLECT_MODIFIER, effectsConfig.value.drinks_reflect_t1_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-        MOSSFLOWER_TEA.applyAttributes(
-                modifier(MoreSpellSchools.NATURE.attributeEntry, effectsConfig.value.drinks_damage_t1_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         DETTLAFFS_BLOOD.applyAttributes(
                 modifier(MRPGCEntityAttributes.LIFESTEAL_MODIFIER, effectsConfig.value.drinks_lifesteal_t3_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 modifier(EntityAttributes.GENERIC_ATTACK_DAMAGE, effectsConfig.value.drinks_damage_t3_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-        SCARLET_ESSENCE.applyAttributes(
-                modifier(MRPGCEntityAttributes.SPELL_VAMPIRE, effectsConfig.value.drinks_lifesteal_t3_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                modifier(SpellSchools.GENERIC.attributeEntry, effectsConfig.value.drinks_damage_t3_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         SVABLODS_BREW.applyAttributes(
                 modifier(EntityAttributes.GENERIC_ATTACK_SPEED, effectsConfig.value.drinks_haste_t3_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 modifier(EntityAttributes.GENERIC_ATTACK_DAMAGE, effectsConfig.value.drinks_damage_t3_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 modifier(MRPGCEntityAttributes.RAGE_MODIFIER, effectsConfig.value.drinks_special_attribute_t3_boost, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+    }
 
+    public static void register() {
         CompatEffectEntry.registerAll(entries);
     }
 }

@@ -120,7 +120,7 @@ public class MonarchsCrownBlock extends Block{
                         frostMonarchEntity.bodyYaw = yaw;
                         frostMonarchEntity.prevBodyYaw = yaw;
                         frostMonarchEntity.setHeadYaw(yaw);
-                        frostMonarchEntity.onSummoned();
+                        frostMonarchEntity.summon(serverWorld);
                         for (ServerPlayerEntity serverPlayerEntity : world.getNonSpectatingEntities(ServerPlayerEntity.class, frostMonarchEntity.getBoundingBox().expand(50.0))) {
                             Criteria.SUMMONED_ENTITY.trigger(serverPlayerEntity, frostMonarchEntity);
                         }

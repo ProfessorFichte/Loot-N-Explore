@@ -1,10 +1,13 @@
 package lne.entity.frozen_depths.mob.frozen_magician;
 
+import java.util.List;
+import com.mrpg_lib.compat.irons.MobIronsSpells;
+import lne.entity.frozen_depths.goal.IronsSpellIds;
 import lne.entity.frozen_depths.goal.MobSpellGoals;
 import com.mrpg_lib.entity.config.CustomValues;
 import com.mrpg_lib.fx.FxParams;
 import com.mrpg_lib.fx.MrpgFx;
-import com.mrpg_lib.util.damage.SpellDamage;
+import lne.util.damage.LneSpellDamage;
 import com.mrpg_lib.util.damage.SpellDamageProfile;
 import lne.entity.frozen_depths.conjured.FrostDecoyEntity;
 import lne.entity.frozen_depths.conjured.OwnedSummons;
@@ -59,8 +62,17 @@ public class GeneralFrozenMagicianEntity extends FrozenMagicianEntity {
     }
 
     @Override
+    protected List<MobIronsSpells.Spec> ironsSpells() {
+        return List.of(
+                new MobIronsSpells.Spec(IronsSpellIds.CONE_OF_COLD, 0.0, 6.5, 40),
+                new MobIronsSpells.Spec(IronsSpellIds.ICE_BLOCK, 6.0, 28.0, 0),
+                new MobIronsSpells.Spec(IronsSpellIds.ICE_SPIKES, 4.0, 14.0, 0));
+    }
+
+    @Override
     protected void initGoals() {
         super.initGoals();
+        addIronsSpells(0, List.of(new MobIronsSpells.Spec(IronsSpellIds.ICE_TOMB, 0.0, 16.0, 0, 0.5F)));
         this.goalSelector.add(0, new WinterPortalGoal(this));
     }
 
@@ -75,7 +87,7 @@ public class GeneralFrozenMagicianEntity extends FrozenMagicianEntity {
 
     @Override
     protected boolean tryEvade(LivingEntity threat) {
-        if (blinkCooldown > 0 || !(this.getWorld() instanceof ServerWorld world)) {
+        if (blinkCooldown > 0 || isEncased() || !(this.getWorld() instanceof ServerWorld world)) {
             return false;
         }
         CustomValues tuning = tuning();
@@ -88,7 +100,7 @@ public class GeneralFrozenMagicianEntity extends FrozenMagicianEntity {
             return false;
         }
         Vec3d departure = this.getPos();
-        float damage = SpellDamage.calculate(this, SpellDamageProfile.of(FrostDamageProfiles.FROST,
+        float damage = LneSpellDamage.calculate(this, SpellDamageProfile.of(FrostDamageProfiles.FROST,
                 tuning.getDouble(FrozenDepthsTuning.FROST_DECOY_DAMAGE_MULTIPLIER, 1.25), 4.0));
         world.spawnEntity(new FrostDecoyEntity(world, this, departure, this.getBodyYaw(), this.getScale(),
                 tuning.getInt(FrozenDepthsTuning.FROST_DECOY_FUSE, 40),

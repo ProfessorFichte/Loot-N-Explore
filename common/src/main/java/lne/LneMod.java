@@ -73,6 +73,7 @@ public class LneMod {
 		migrateLegacyEntityIds(entityAttributeConfig.value);
 		addMissingLoadoutKeys(entityAttributeConfig.value, "loot_n_explore:monarchs_soldier", FrozenDepthsTuning.monarchsSoldier(new EntityAttributeConfig.Entry()));
 		addMissingLoadoutKeys(entityAttributeConfig.value, "loot_n_explore:general_monarchs_soldier", FrozenDepthsTuning.generalMonarchsSoldier(new EntityAttributeConfig.Entry()));
+		addMissingIronsAttributes(entityAttributeConfig.value);
 		entityAttributeConfig.save();
 		RelicAbilities.loadConfig();
 		LNEFx.register();
@@ -108,6 +109,16 @@ public class LneMod {
 		}
 	}
 
+	private static void addMissingIronsAttributes(EntityAttributeConfig config) {
+		seededEntityAttributeDefaults().entries.forEach((entityId, defaults) -> {
+			EntityAttributeConfig.Entry entry = config.entries.get(entityId);
+			if (entry == null) return;
+			defaults.attributes.forEach((attribute, value) -> {
+				if (attribute.startsWith("irons_spellbooks:")) entry.attributes.putIfAbsent(attribute, value);
+			});
+		});
+	}
+
 	private static EntityAttributeConfig seededEntityAttributeDefaults() {
 		var config = new EntityAttributeConfig();
 		config.entries.put("loot_n_explore:frost_monarch", FrozenDepthsTuning.frostMonarch(new EntityAttributeConfig.Entry()
@@ -115,6 +126,7 @@ public class LneMod {
 				.set("minecraft:generic.attack_damage", 6.0, 1.25, 1.5)
 				.set("minecraft:generic.armor", 4.0, 1.25, 1.5)
 				.set("spell_power:frost", 5.25, 1.25, 1.5)
+				.set("irons_spellbooks:ice_spell_power", 1.3)
 				.set("spell_power:fire", 1.0, 1.25, 1.5)
 				.set("thermoo:generic.min_temperature", 5.0)
 				.set("thermoo:generic.frost_resistance", 10.0)));
@@ -122,12 +134,14 @@ public class LneMod {
 				.set("minecraft:generic.max_health", 30.0)
 				.set("minecraft:generic.attack_damage", 3.0)
 				.set("spell_power:frost", 3.0)
+				.set("irons_spellbooks:ice_spell_power", 1.0)
 				.set("thermoo:generic.min_temperature", 5.0)
 				.set("thermoo:generic.frost_resistance", 10.0)));
 		config.entries.put("loot_n_explore:general_frozen_magician", FrozenDepthsTuning.generalFrozenMagician(new EntityAttributeConfig.Entry()
 				.set("minecraft:generic.max_health", 100.0, 1.25, 1.5)
 				.set("minecraft:generic.attack_damage", 5.0)
 				.set("spell_power:frost", 4.5)
+				.set("irons_spellbooks:ice_spell_power", 1.2)
 				.set("thermoo:generic.min_temperature", 5.0)
 				.set("thermoo:generic.frost_resistance", 10.0)));
 		config.entries.put("loot_n_explore:frost_hound", FrozenDepthsTuning.frostHound(new EntityAttributeConfig.Entry()

@@ -58,6 +58,7 @@ public class SpellEngine_LNE {
         itemConfig.save();
         LootHelper.TAG_CACHE.refresh();
         LNEEvents.get().onLootTableModify(ctx -> {
+            if (TweaksConfig.ironsContent()) return;
             LootHelper.configure(ctx.registries(), ctx.tableId(), List.of(), ctx::addPool, lootEquipmentConfig.value, ctx.tableId().toString());
             LootHelper.configure(ctx.registries(), ctx.tableId(), List.of(), ctx::addPool, lootScrollsConfig.value, ctx.tableId().toString());
         });

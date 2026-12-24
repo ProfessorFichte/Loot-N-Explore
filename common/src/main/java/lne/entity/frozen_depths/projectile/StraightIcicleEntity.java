@@ -1,10 +1,11 @@
 package lne.entity.frozen_depths.projectile;
 
+import org.jetbrains.annotations.Nullable;
 import com.mrpg_lib.sounds.MRPGLibSounds;
 import com.mrpg_lib.util.AllyHelper;
 import lne.particle.Particles;
 import lne.util.damage.FrostDamageProfiles;
-import com.mrpg_lib.util.damage.SpellDamage;
+import lne.util.damage.LneSpellDamage;
 
 import lne.internal.ability.AbilityDamage;
 import net.minecraft.entity.Entity;
@@ -25,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 import static lne.util.HelperMethods.applyStatusEffect;
 import static lne.util.HelperMethods.getFreezingEffect;
@@ -49,6 +51,8 @@ public class StraightIcicleEntity extends Entity implements Ownable {
     private Map<UUID, Integer> lastDamageTick = new HashMap<>();
     private float fixedDamage = -1.0F;
     private float fixedDamageScaling = 0.0F;
+    @Nullable
+    private Consumer<LivingEntity> hitHandler;
 
     public StraightIcicleEntity(EntityType<? extends StraightIcicleEntity> entityType, World world) {
         super(entityType, world);
@@ -90,6 +94,10 @@ public class StraightIcicleEntity extends Entity implements Ownable {
     public void configureFixedDamage(float base, float scaling) {
         this.fixedDamage = base;
         this.fixedDamageScaling = scaling;
+    }
+
+    public void setHitHandler(@Nullable Consumer<LivingEntity> hitHandler) {
+        this.hitHandler = hitHandler;
     }
 
     public void setOwner(LivingEntity owner) {
@@ -223,7 +231,9 @@ public class StraightIcicleEntity extends Entity implements Ownable {
         LivingEntity owner = this.getOwner();
 
         if (target.isAlive() && !target.isInvulnerable()) {
-            if (owner == null) {
+            if (hitHandler != null && owner != null) {
+                hitHandler.accept(target);
+            } else if (owner == null) {
                 target.damage(this.getDamageSources().freeze(), 6.0F);
             } else {
                 float damage = calculateDamage(owner);
@@ -241,7 +251,7 @@ public class StraightIcicleEntity extends Entity implements Ownable {
         if (fixedDamage >= 0.0F) {
             return AbilityDamage.scaled(owner, fixedDamage, fixedDamageScaling);
         }
-        return SpellDamage.calculate(owner, FrostDamageProfiles.GROUND_ICICLE);
+        return LneSpellDamage.calculate(owner, FrostDamageProfiles.GROUND_ICICLE);
     }
 
     @Override

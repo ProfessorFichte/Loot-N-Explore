@@ -1,7 +1,7 @@
 package lne.entity.frozen_depths.projectile;
 
 import lne.util.damage.FrostDamageProfiles;
-import com.mrpg_lib.util.damage.SpellDamage;
+import lne.util.damage.LneSpellDamage;
 import com.mrpg_lib.sounds.MRPGLibSounds;
 
 import net.minecraft.entity.Entity;
@@ -136,7 +136,7 @@ public class BarrierIcicleEntity extends Entity implements Ownable {
     }
 
     private float calculateDamage(LivingEntity owner) {
-        return SpellDamage.calculate(owner, FrostDamageProfiles.BARRIER_CLOUD);
+        return LneSpellDamage.calculate(owner, FrostDamageProfiles.BARRIER_CLOUD);
     }
 
     public float getAnimationProgress(float tickDelta) {

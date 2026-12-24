@@ -4,7 +4,7 @@ import net.spell_engine.spellbinding.spellchoice.SpellChoices;
 import com.mrpg_lib.compat.spell_engine.CustomCasting;
 import com.mrpg_lib.compat.spell_engine.MobSpellCastGoal;
 import com.mrpg_lib.entity.ISpellCasterEntity;
-import lne.entity.frozen_depths.goal.MobFacing;
+import com.mrpg_lib.entity.goal.MobFacing;
 import lne.entity.frozen_depths.goal.MobSpellGoals;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.Goal;

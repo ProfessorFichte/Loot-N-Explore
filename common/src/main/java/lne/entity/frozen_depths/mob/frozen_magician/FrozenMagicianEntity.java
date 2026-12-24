@@ -14,6 +14,10 @@ import com.mrpg_lib.entity.ISpellCasterEntity;
 import lne.config.TweaksConfig;
 import lne.entity.frozen_depths.goal.CastingBodyLock;
 import lne.entity.frozen_depths.goal.KiteSpots;
+import com.mrpg_lib.compat.irons.MobIronsSpells;
+import lne.entity.frozen_depths.goal.IronsSpellIds;
+import net.minecraft.entity.Entity;
+import net.minecraft.registry.Registries;
 import lne.entity.frozen_depths.goal.MobSpellGoals;
 import net.minecraft.entity.mob.MobEntity;
 import lne.entity.frozen_depths.projectile.StraightIcicleEntity;
@@ -148,6 +152,7 @@ public class FrozenMagicianEntity extends SkeletonEntity implements ISpellCaster
                             .cooldown(() -> tuning().getInt(FrozenDepthsTuning.PRIMARY_SPELL_COOLDOWN, 40))
                             .customCasting(FrozenMagicianAnimationTimes.CAST_RELEASE_TICK, animation)));
         }
+        addIronsSpells(4, ironsSpells());
         this.goalSelector.add(6, new KeepDistanceGoal(this));
         this.goalSelector.add(7, new WanderAroundGoal(this, 0.8, 40));
         this.goalSelector.add(8, new LookAtEntityGoal(this, PlayerEntity.class, 8.0F));
@@ -174,6 +179,34 @@ public class FrozenMagicianEntity extends SkeletonEntity implements ISpellCaster
 
     protected String secondarySpellTag() {
         return MobSpellGoals.tag("frozen_magician", "secondary");
+    }
+
+    protected void addIronsSpells(int priority, List<MobIronsSpells.Spec> specs) {
+        MobIronsSpells.add(this.goalSelector, priority, this, specs,
+                MobIronsSpells.Options.of(this::canCastIronsSpell)
+                        .customCasting(FrozenMagicianAnimationTimes.CAST_RELEASE_TICK, new OrbCastAnimation())
+                        .onFinish(() -> postActionCooldown = Math.max(postActionCooldown, 20)),
+                () -> false);
+    }
+
+    protected List<MobIronsSpells.Spec> ironsSpells() {
+        return List.of(
+                new MobIronsSpells.Spec(IronsSpellIds.CONE_OF_COLD, 0.0, 6.5, 30),
+                new MobIronsSpells.Spec(IronsSpellIds.ICE_BLOCK, 6.0, 24.0, 0));
+    }
+
+    protected boolean isEncased() {
+        return MobIronsSpells.isEncased(this);
+    }
+
+    private boolean canCastIronsSpell() {
+        return postActionCooldown <= 0 && !isCasting() && tuning().getBoolean(FrozenDepthsTuning.SPELL_CASTING_ENABLED, true);
+    }
+
+    @Override
+    public void onDeath(DamageSource damageSource) {
+        MobIronsSpells.cancel(this);
+        super.onDeath(damageSource);
     }
 
     private boolean usesPrimarySpell() {
@@ -316,6 +349,7 @@ public class FrozenMagicianEntity extends SkeletonEntity implements ISpellCaster
         this.castingBodyLock.tick();
 
         if (!this.getWorld().isClient) {
+            if (isEncased()) postActionCooldown = Math.max(postActionCooldown, 2);
             if (!retreatedThisTick) clearFleeBoost();
             retreatedThisTick = false;
             if (closeCooldown > 0) closeCooldown--;

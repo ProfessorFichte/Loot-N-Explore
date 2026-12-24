@@ -16,7 +16,7 @@ import lne.entity.frozen_depths.FrozenDepthsTuning;
 import lne.config.TweaksConfig;
 import lne.entity.frozen_depths.goal.CastingBodyLock;
 import lne.entity.frozen_depths.goal.KiteSpots;
-import lne.entity.frozen_depths.goal.MobFacing;
+import com.mrpg_lib.entity.goal.MobFacing;
 import lne.entity.frozen_depths.goal.MobCompatGoals;
 import lne.entity.frozen_depths.goal.MobSpellGoals;
 import lne.compat.spell_engine.LneMobEvasion;

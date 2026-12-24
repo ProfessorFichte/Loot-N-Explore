@@ -3,7 +3,7 @@ package lne.entity.frozen_depths.projectile;
 import com.mrpg_lib.sounds.MRPGLibSounds;
 import com.mrpg_lib.util.AllyHelper;
 import lne.util.damage.FrostDamageProfiles;
-import com.mrpg_lib.util.damage.SpellDamage;
+import lne.util.damage.LneSpellDamage;
 
 import lne.effects.Effects;
 import lne.entity.ModEntities;
@@ -86,7 +86,7 @@ public class FrostballEntity extends ThrownItemEntity implements FlyingItemEntit
                         false, true, false, 0);
                 LivingEntity damageOwner = owner instanceof LivingEntity livingOwner ? livingOwner : null;
                 livingEntity.damage(livingEntity.getDamageSources().magic(),
-                        SpellDamage.calculate(damageOwner, FrostDamageProfiles.FROSTBALL_IMPACT));
+                        LneSpellDamage.calculate(damageOwner, FrostDamageProfiles.FROSTBALL_IMPACT));
             }
             this.spawnBurst(serverWorld);
         }
@@ -140,7 +140,7 @@ public class FrostballEntity extends ThrownItemEntity implements FlyingItemEntit
                 target = ((EntityHitResult) hitResult).getEntity();
             }
 
-            float cloudDamageAmount = SpellDamage.calculate(owner instanceof LivingEntity cloudOwner ? cloudOwner : null,
+            float cloudDamageAmount = LneSpellDamage.calculate(owner instanceof LivingEntity cloudOwner ? cloudOwner : null,
                     FrostDamageProfiles.FROSTBALL_CLOUD);
 
             CloudMethods.spawnCustomCloud(ParticleTypes.SNOWFLAKE,this,target,1,1.0F,2,2.0F,

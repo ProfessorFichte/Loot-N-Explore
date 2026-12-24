@@ -14,10 +14,19 @@ import lne.item.weapons.LNE_WeaponItems;
 
 public class CompatRegistry {
     public static void registerModCompat() {
-        if (LNEPlatform.isModLoaded("spell_power")) {
+        boolean spellPower = LNEPlatform.isModLoaded("spell_power");
+        boolean irons = LNEPlatform.isModLoaded("irons_spellbooks");
+        if (spellPower || irons) {
+            if (spellPower) {
+                SpellPower_EffectAttributes.apply();
+                SpellPower_EffectAttributes.applyMonarchsFrostStaffPower();
+            }
+            MRPGC_Effects.applyBaseAttributes();
             SpellPower_Effects.register();
             MRPGC_Effects.register();
-            SpellPower_Effects.applyMonarchsFrostStaffPower();
+            if (irons) {
+                Irons_Effects.register();
+            }
         }
         if (LNEPlatform.isModLoaded("ranged_weapon_api")) {
             RWA_Effects.register();

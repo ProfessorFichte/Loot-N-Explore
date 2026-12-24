@@ -9,7 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.RangedWeaponItem;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
-import lne.entity.frozen_depths.goal.MobFacing;
+import com.mrpg_lib.entity.goal.MobFacing;
 import com.mrpg_lib.util.AllyHelper;
 import lne.internal.platform.LNEPlatform;
 

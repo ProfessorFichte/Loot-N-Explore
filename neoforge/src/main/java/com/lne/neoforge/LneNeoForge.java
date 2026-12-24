@@ -6,6 +6,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import com.lne.neoforge.client.LNEClientPackets;
 import com.lne.neoforge.compat.CompatFeatures;
 import com.lne.neoforge.compat.curios.CuriosCompat;
+import com.lne.neoforge.compat.irons.IronsCompat;
 import com.lne.neoforge.platform.NeoForgeEventsImpl;
 import com.lne.neoforge.platform.NeoForgePlatformImpl;
 import lne.LneMod;
@@ -46,6 +47,7 @@ public final class LneNeoForge {
         LneMod.init();
         LneMod.registerServerEvents();
         modBus.addListener(AddPackFindersEvent.class, CuriosCompat::addPacks);
+        IronsCompat.init(modBus);
         modBus.addListener(RegisterEvent.class, LneNeoForge::register);
         modBus.addListener(RegisterPayloadHandlersEvent.class, LneNeoForge::registerPayloads);
         modBus.addListener(BuildCreativeModeTabContentsEvent.class, NeoForgeEventsImpl::dispatchItemGroup);

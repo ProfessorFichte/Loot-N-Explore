@@ -55,11 +55,7 @@ repositories {
         url = 'https://maven.ladysnake.org/releases'
     }
     maven { url 'https://jitpack.io' }
-    mavenLocal {
-        content {
-            excludeModule 'maven.modrinth', 'more-rpg-library'
-        }
-    }
+    mavenLocal()
 }
 
 dependencies {

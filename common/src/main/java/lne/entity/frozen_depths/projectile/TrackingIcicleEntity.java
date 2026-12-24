@@ -5,7 +5,7 @@ import com.mrpg_lib.util.AllyHelper;
 import com.mrpg_lib.sounds.MRPGLibSounds;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import com.mrpg_lib.util.damage.SpellDamage;
+import lne.util.damage.LneSpellDamage;
 import lne.internal.ability.AbilityDamage;
 import lne.effects.Effects;
 import lne.entity.ModEntities;
@@ -385,6 +385,13 @@ public class TrackingIcicleEntity extends Entity implements Ownable {
 
     @Nullable
     private LivingEntity nearestEnemy(LivingEntity owner) {
+        if (owner instanceof MobEntity mobOwner) {
+            LivingEntity target = mobOwner.getTarget();
+            if (target != null && target.isAlive() && AllyHelper.canHurt(owner, target)
+                    && target.squaredDistanceTo(owner) <= autoLaunchRange * autoLaunchRange && owner.canSee(target)) {
+                return target;
+            }
+        }
         LivingEntity best = null;
         double bestDistance = autoLaunchRange * autoLaunchRange;
         for (LivingEntity candidate : this.getWorld().getEntitiesByClass(LivingEntity.class, owner.getBoundingBox().expand(autoLaunchRange),
@@ -468,7 +475,7 @@ public class TrackingIcicleEntity extends Entity implements Ownable {
         if (fixedDamage >= 0.0F) {
             return owner == null ? fixedDamage : AbilityDamage.scaled(owner, fixedDamage, fixedDamageScaling);
         }
-        return SpellDamage.calculate(owner, FrostDamageProfiles.FLYING_ICICLE) * damageScale;
+        return LneSpellDamage.calculate(owner, FrostDamageProfiles.FLYING_ICICLE) * damageScale;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package lne.item.relics;
 
+import lne.compat.IronsAttributes;
 import lne.config.TweaksConfig;
 import com.google.common.base.Suppliers;
 import lne.item.Group;
@@ -215,7 +216,7 @@ public class LNE_RelicItems {
             return builder.build();
         }
         for (var bonus : entry.bonuses()) {
-            var attribute = Identifier.tryParse(bonus.attribute);
+            var attribute = Identifier.tryParse(TweaksConfig.ironsContent() ? IronsAttributes.translate(bonus.attribute) : bonus.attribute);
             if (attribute == null) continue;
             var resolved = Registries.ATTRIBUTE.getEntry(attribute);
             if (resolved.isEmpty()) continue;

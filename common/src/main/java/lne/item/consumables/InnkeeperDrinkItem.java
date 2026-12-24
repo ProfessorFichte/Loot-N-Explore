@@ -1,5 +1,7 @@
 package lne.item.consumables;
 
+import lne.compat.items.Irons_Effects;
+
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.advancement.criterion.Criteria;
 import net.minecraft.component.type.AttributeModifiersComponent;
@@ -64,7 +66,7 @@ public class InnkeeperDrinkItem extends Item {
             }
         }
         if (!world.isClient) {
-            user.addStatusEffect(new StatusEffectInstance(boost_effect_0,
+            user.addStatusEffect(new StatusEffectInstance(Irons_Effects.resolve(boost_effect_0),
                     effectDuration, 0, false, false, true));
             if (quality == 3) {
                 user.heal(user.getMaxHealth());
@@ -121,14 +123,14 @@ public class InnkeeperDrinkItem extends Item {
             formatting = Formatting.WHITE;
         }
 
-        String z = "item." + boost_effect_0.getIdAsString() + ".lore";
+        String z = "item." + Irons_Effects.loreSource(boost_effect_0).getIdAsString() + ".lore";
         z = z.replace(":",".");
 
         if(quality == 3) {
             tooltip.add(Text.translatable(z).formatted(formatting));
         }
         int effectDuration = (60 * 20) * (quality + 1);
-        List<StatusEffectInstance> effects = List.of(new StatusEffectInstance(boost_effect_0, effectDuration, 0));
+        List<StatusEffectInstance> effects = List.of(new StatusEffectInstance(Irons_Effects.resolve(boost_effect_0), effectDuration, 0));
         if (effects.isEmpty()) {
             return;
         }

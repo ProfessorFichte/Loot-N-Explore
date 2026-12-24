@@ -7,6 +7,7 @@ import lne.internal.platform.LNEPlatform;
 public class TweaksConfig {
     public boolean disable_relic_attributes = false;
     public boolean disable_spell_engine_abilities = false;
+    public boolean disable_irons_content = false;
     public boolean disable_relic_abilities = false;
     public boolean disable_weapon_abilities = false;
     public boolean disable_custom_mod_music = false;
@@ -41,6 +42,14 @@ public class TweaksConfig {
 
     public static boolean spellEngineAbilities() {
         return LNEPlatform.isModLoaded("spell_engine") && !get().disable_spell_engine_abilities;
+    }
+
+    public static boolean ironsContent() {
+        return LNEPlatform.isModLoaded("irons_spellbooks") && !get().disable_irons_content && !spellEngineAbilities();
+    }
+
+    public static boolean mobIronsSpells() {
+        return ironsContent() && !get().disable_mob_spell_casting;
     }
 
     public static boolean mobSpellCasting() {

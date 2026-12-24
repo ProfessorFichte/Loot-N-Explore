@@ -45,6 +45,8 @@ public class EffectsConfig {
 
     public float drinks_knockback_resistance_t3_boost = 0.3F;
 
+    public float drinks_max_mana_t3_boost = 100.0F;
+
     public LinkedHashMap<String, EffectConfig> compat_effects = new LinkedHashMap<>();
     public LinkedHashMap<String, EffectConfig> curse_effects = new LinkedHashMap<>();
 }

@@ -26,13 +26,7 @@ public final class MobSpellGoals {
         boolean hasSpells(String spellOrTag);
     }
 
-    public interface CastAnimation {
-        void start(int castTicks);
-
-        default void release() {
-        }
-
-        void stop();
+    public interface CastAnimation extends com.mrpg_lib.compat.irons.MobIronsSpells.CastAnimation {
     }
 
     public record Options(BooleanSupplier gate, IntSupplier cooldownTicks, Runnable onFinish,
