@@ -1,6 +1,6 @@
 package lne.datagen;
 
-import lne.effects.Effects;
+import com.mrpg_lib.util.tags.MRPGCEffectTags;
 import lne.util.LneTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
@@ -19,8 +19,7 @@ public class ModStatusEffectTagProvider extends FabricTagProvider<StatusEffect> 
     @Override
     protected void configure(RegistryWrapper.WrapperLookup lookup) {
         getOrCreateTagBuilder(LneTags.BLOCKED_BY_FROST_RESISTANCE)
-                .addOptional(Effects.FREEZING.id)
-                .addOptional(Identifier.of("mrpg_lib", "frosted"))
+                .addOptionalTag(MRPGCEffectTags.FROST)
                 .addOptional(Identifier.of("mrpg_lib", "frozen_solid"));
     }
 }
