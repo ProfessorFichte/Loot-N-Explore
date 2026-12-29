@@ -25,9 +25,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-// Reusable structure processor that grows this mod's IcicleBlock formations off floor/ceiling
-// blocks encountered while a structure is placed. Ground and ceiling each get their own spawn
-// chance and size range so a structure JSON can tune them independently.
+// Ground and ceiling have their own chance and size range, so a structure JSON can tune them independently.
 public class IcicleGrowthProcessor extends StructureProcessor {
 
     private static final int BLOCK_UPDATE_FLAGS = Block.NOTIFY_LISTENERS | Block.FORCE_STATE;

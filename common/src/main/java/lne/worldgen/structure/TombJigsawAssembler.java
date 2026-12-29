@@ -357,7 +357,8 @@ public final class TombJigsawAssembler {
         }
     }
 
-    // Pieces that can continue the path from this door. Pieces with the same box and the same doors would lead to the same search, so only one of them is kept.
+    // Pieces with the same box and the same doors would lead to the same search,
+    // so only one of them is kept.
     private List<Placement> pathOptions(Frame frame, StructureTemplate.StructureBlockInfo door) {
         StructurePool pool = this.pools.get(readPoolKey(door));
         Boss boss = this.boss.get();

@@ -21,11 +21,7 @@ import net.minecraft.world.World;
 
 import java.util.List;
 
-/**
- * Base for openable loot bags. Each bag rolls its own loot table
- * and only opens when the player has at least requiredSlots free slots.
- * requiredSlots should cover the most stacks the table can ever give.
- */
+// requiredSlots should cover the most stacks the table can ever give.
 public class LootBagItem extends Item {
     public static final String SLOTS_KEY = "tooltip.loot_n_explore.loot_bag.slots";
     public static final String SNEAK_KEY = "tooltip.loot_n_explore.loot_bag.sneak";
