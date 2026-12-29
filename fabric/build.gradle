@@ -89,6 +89,7 @@ apply from: rootProject.file("workspace-runtime.gradle")
 
 processResources {
     inputs.property 'version', project.version
+    inputs.file rootProject.file('gradle.properties')
 
     filesMatching('fabric.mod.json') {
         expand(project.properties)

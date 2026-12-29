@@ -94,6 +94,7 @@ apply from: rootProject.file("workspace-runtime.gradle")
 
 processResources {
     inputs.property 'version', project.version
+    inputs.file rootProject.file('gradle.properties')
 
     filesMatching('META-INF/neoforge.mods.toml') {
         def cleanedProps = project.properties.collectEntries { k, v ->
