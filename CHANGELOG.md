@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Freezing now counts as a frost effect of More RPG Library: together with Frosted and the frost effects of other mods it turns into Frozen Solid at 10 levels
 - Frost Resistance blocks every effect in the tag `mrpg_lib:frost`
 - Requires More RPG Library 2.9.0
+- Item frames in the inns now show random mugs, bottles, bread and other items
 
 ### Fixed
 

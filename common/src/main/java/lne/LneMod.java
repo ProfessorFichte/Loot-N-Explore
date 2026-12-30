@@ -1,5 +1,6 @@
 package lne;
 
+import com.mrpg_lib.worldgen.processor.TemplateProcessors;
 import lne.internal.fx.LNEFx;
 import lne.internal.platform.LNEPlatform;
 import lne.internal.ability.RelicAbilities;
@@ -33,6 +34,7 @@ import net.tiny_config.ConfigManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.List;
 import java.util.LinkedHashMap;
 
 
@@ -79,6 +81,9 @@ public class LneMod {
 		LNEFx.register();
 		lne.item.weapons.WeaponAbilities.loadConfig();
 		LNE_RelicItems.registerComponentHooks();
+		for (String village : List.of("desert", "plains", "savanna", "snowy", "taiga")) {
+			TemplateProcessors.add(id("village/" + village + "/small_inn"), id("small_inn"));
+		}
 		if (!LNEPlatform.isModLoaded("lithostitched")) {
 			StructurePoolAPI.injectAll(villageConfig.value);
 		}

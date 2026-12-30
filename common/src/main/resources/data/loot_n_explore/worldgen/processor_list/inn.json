@@ -9,6 +9,27 @@
         "Name": "loot_n_explore:suspicious_bookshelf"
       },
       "loot_table": "loot_n_explore:archaeology/inn"
+    },
+    {
+      "processor_type": "mrpg_lib:item_frame_items",
+      "items": [
+        "loot_n_explore:empty_beer_mug",
+        "minecraft:glass_bottle",
+        "minecraft:bowl",
+        "minecraft:oak_button"
+      ],
+      "surface": "wall"
+    },
+    {
+      "processor_type": "mrpg_lib:item_frame_items",
+      "items": [
+        "minecraft:bread",
+        "minecraft:bowl",
+        "loot_n_explore:empty_beer_mug",
+        "minecraft:glass_bottle",
+        "minecraft:writable_book"
+      ],
+      "surface": "floor"
     }
   ]
 }
